@@ -46,3 +46,4 @@ pre { overflow-wrap: anywhere; }
   #capabilities .grid-cols-4 > * { min-width: 0; border-left: 0; border-top: 1px solid #000; padding: 16px 0; }
   #capabilities .grid-cols-4 > :first-child { border-top: 0; }
 }
+

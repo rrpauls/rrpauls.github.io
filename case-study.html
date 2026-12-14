@@ -1,1 +1,545 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Engineering case studies — Robert Pauls</title><meta name="description" content="Engineering case studies: Chat CMS, ProductShot AI, and ESRA Architecture & Agents."><link rel="canonical" href="https://rrpauls.github.io/case-study.html"><meta property="og:type" content="website"><meta property="og:url" content="https://rrpauls.github.io/case-study.html"><meta property="og:title" content="Engineering case studies — Robert Pauls"><meta property="og:description" content="Engineering case studies: Chat CMS, ProductShot AI, and ESRA Architecture & Agents."><meta property="og:image" content="https://rrpauls.github.io/assets/og-v11.png"><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/editorial.css"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet"></head><body><a class="skip" href="#main">Skip to content</a><header class="header wrap"><a class="brand" href="index.html">Robert Pauls <span>Software Engineer & AI Systems Architect</span></a><nav aria-label="Main navigation"><a href="index.html#work">Selected work</a><a href="case-study.html">Case studies</a><a href="index.html#services">Services</a><a class="nav-contact" href="index.html#contact">Get in touch ↗</a></nav></header><main id="main" class="wrap"><div class="case-nav" aria-label="Case studies"><span>Case studies</span><a href="?case=chat-cms" data-nav="chat-cms">Chat CMS</a><a href="?case=productshot" data-nav="productshot">ProductShot AI</a><a href="?case=esra" data-nav="esra">ESRA & Agents</a></div><article class="case" data-case="chat-cms" ><div class="case-hero"><p class="eyebrow">Case study / 01 · Open-source agent skill</p><h1>Chat CMS</h1><p class="case-sub">Controlled conversational editing for Git-based websites.</p><a class="external" href="https://github.com/rrpauls/chat-cms">Explore public source ↗</a></div><div class="story"><div><p class="eyebrow">01 / Problem</p><h2>The challenge</h2></div><p>An owner wants to change website content without learning Git. Unrestricted AI editing introduces risk, while a traditional CMS migration may be unnecessary.</p></div><div class="story"><div><p class="eyebrow">02 / Solution</p><h2>Engineering the approach</h2></div><p>Chat CMS resolves requests against a site-specific profile defining content classes, semantic keys, writable areas and locales. Content changes require authorization and follow a Git-native review workflow.</p></div><div class="architecture"><div class="section-heading"><div><p class="eyebrow">03 / Architecture</p><h2>How it fits together.</h2></div><p>A simplified view of the system, designed to explain its boundaries.</p></div><div class="flow"><div><span>01</span><strong>Authorize</strong></div><div><span>02</span><strong>Identify content + locale</strong></div><div><span>03</span><strong>Check site profile</strong></div><div><span>04</span><strong>Branch + PR</strong></div><div><span>05</span><strong>Checks + deploy + verify</strong></div></div></div><div class="story"><div><p class="eyebrow">04 / Evidence</p><h2>What the work shows</h2></div><p>The public skill documents the site profile and review workflow. Its codeword is a casual-access safeguard; host permissions and authentication remain the responsibility of the integration.</p></div><div class="story"><div><p class="eyebrow">05 / Practical value</p><h2>Why it matters</h2></div><p>Routine content management can happen within an existing Git workflow, without migrating the site to a separate CMS.</p></div><section class="demo"><p class="eyebrow">Interactive walkthrough · simulation</p><h2>Explore the boundary.</h2><p>This illustrative model does not execute actions or show live system state.</p><div class="demo-buttons"><button data-result="Authorized request → example site profile → allowed content path → simulated branch and review.">Allowed content edit</button><button data-result="Authorized request → example site profile → protected workflow path → blocked. No branch is created.">Protected workflow edit</button></div><p class="demo-result" aria-live="polite">Select an option to explore.</p></section><div class="next"><div><p class="eyebrow">Continue exploring</p><a href="case-study.html?case=productshot">Next: ProductShot AI →</a></div><a class="button" href="index.html#contact">Discuss a similar project ↗</a></div></article><article class="case" data-case="productshot" hidden><div class="case-hero"><p class="eyebrow">Case study / 02 · Deployed application · implemented generation pipeline</p><h1>ProductShot AI</h1><p class="case-sub">AI-assisted product photography.</p><a class="external" href="https://productshot-ai.fly.dev">Open application ↗</a></div><div class="story"><div><p class="eyebrow">01 / Problem</p><h2>The challenge</h2></div><p>Online sellers need consistent images for catalog and advertising use, but manual prompting and repeated editing are difficult to standardize.</p></div><div class="story"><div><p class="eyebrow">02 / Solution</p><h2>Engineering the approach</h2></div><p>The application brings together web and Telegram interfaces, deterministic prompt compilation, persistent processing jobs, image providers and coin accounting.</p></div><div class="architecture"><div class="section-heading"><div><p class="eyebrow">03 / Architecture</p><h2>How it fits together.</h2></div><p>A simplified view of the system, designed to explain its boundaries.</p></div><div class="flow"><div><span>01</span><strong>Web / Telegram</strong></div><div><span>02</span><strong>Create job + coin hold</strong></div><div><span>03</span><strong>Persistent worker</strong></div><div><span>04</span><strong>Tier pipeline + provider</strong></div><div><span>05</span><strong>Generated image files</strong></div></div><p class="small">Terminal failure → idempotent refund. Image preservation is a prompt objective, not a guarantee.</p></div><div class="story"><div><p class="eyebrow">04 / Evidence</p><h2>What the work shows</h2></div><p>The implementation includes single-pass and isolation-then-variants workflows. Job creation and the coin hold are atomic; terminal failures trigger an idempotent refund.</p></div><div class="story"><div><p class="eyebrow">05 / Practical value</p><h2>Why it matters</h2></div><p>A structured application workflow helps users generate product imagery without assembling prompts and managing individual model calls themselves.</p></div><section class="demo"><p class="eyebrow">Interactive walkthrough · simulation</p><h2>Explore the workflow.</h2><p>This illustrative model does not execute actions or show live system state.</p><div class="demo-buttons"><button data-result="Single pass: queued → analyzing → generating → completed. Terminal failure → idempotent refund.">Single pass</button><button data-result="Isolation → variants: queued → analyzing → generating → completed. Terminal failure → idempotent refund.">Isolation + variants</button></div><p class="demo-result" aria-live="polite">Select an option to explore.</p></section><div class="next"><div><p class="eyebrow">Continue exploring</p><a href="case-study.html?case=esra">Next: ESRA & ESRA Agents →</a></div><a class="button" href="index.html#contact">Discuss a similar project ↗</a></div></article><article class="case" data-case="esra" hidden><div class="case-hero"><p class="eyebrow">Case study / 03 · Published specification · open-source implementation</p><h1>ESRA & ESRA Agents</h1><p class="case-sub">From an improvement specification to portable agent tooling.</p><div class="case-sources"><a class="external" href="https://github.com/rrpauls/esra">ESRA specification ↗</a><a class="external" href="https://github.com/rrpauls/esra-agents">ESRA Agents repository ↗</a></div></div><div class="story"><div><p class="eyebrow">01 / Problem</p><h2>The challenge</h2></div><p>Apparent agent improvement can be difficult to distinguish from untested changes, and host-specific tooling makes reuse and verification harder.</p></div><div class="story"><div><p class="eyebrow">02 / Solution</p><h2>Engineering the approach</h2></div><p>ESRA 1.2 defines an improvement protocol and data contracts. ESRA Agents provides a portable core and host adapters, with separate tactical, observational and strategic loops.</p></div><div class="architecture"><div class="section-heading"><div><p class="eyebrow">03 / Architecture</p><h2>How it fits together.</h2></div><p>A simplified view of the system, designed to explain its boundaries.</p></div><div class="flow"><div><span>01</span><strong>Observation</strong></div><div><span>02</span><strong>Reflection + proposals</strong></div><div><span>03</span><strong>Value alignment</strong></div><div><span>04</span><strong>Bounded experiment</strong></div><div><span>05</span><strong>Integration + learning</strong></div><div><span>06</span><strong>Meta-audit</strong></div></div><p class="small">Simplified view of the ESRA 1.2 cycle; deep analysis is optional, value alignment precedes experimentation.</p></div><div class="story"><div><p class="eyebrow">04 / Evidence</p><h2>What the work shows</h2></div><p>The specification defines requirements; enforcement depends on the implementation and host. Tactical intervention is opt-in and bounded, task-time observation is non-steering, and strategic changes require separate evaluation and promotion gates.</p></div><div class="story"><div><p class="eyebrow">05 / Practical value</p><h2>Why it matters</h2></div><p>An explicit approach to observing behavior, evaluating changes and recording evidence needed to accept or reject them.</p></div><section class="demo"><p class="eyebrow">Interactive walkthrough · simulation</p><h2>Explore the three loops.</h2><p>This illustrative model does not execute actions or show live system state.</p><div class="demo-buttons"><button data-result="Tactical Joker: opt-in, bounded in-flight intervention; the worker retains execution ownership.">Tactical</button><button data-result="Task-time observation: default evidence collection without steering the worker.">Observation</button><button data-result="Strategic: cross-session change requires separate evaluation and promotion gates.">Strategic</button></div><p class="demo-result" aria-live="polite">Select an option to explore.</p></section><div class="next"><div><p class="eyebrow">Continue exploring</p><a href="case-study.html?case=chat-cms">Next: Chat CMS →</a></div><a class="button" href="index.html#contact">Discuss a similar project ↗</a></div></article></main><footer class="wrap footer"><span>Robert Pauls · Latvia · Remote worldwide</span><a href="https://github.com/rrpauls">GitHub ↗</a></footer><script src="assets/editorial.js"></script></body></html>
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Studies &amp; Simulations — Robert Pauls</title>
+  <link rel="stylesheet" href="assets/tailwind.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&amp;family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .double-rule {
+      border-top: 4px solid #000000;
+      border-bottom: 1px solid #000000;
+      height: 7px;
+    }
+    .double-box {
+      outline: 1px solid #000000;
+      outline-offset: 3px;
+    }
+  </style>
+  <meta name="description" content="Robert Pauls is a software engineer and AI systems architect in Latvia, building observable agent architectures and AI-enabled software.">
+  <meta property="og:image" content="https://rrpauls.github.io/assets/og.png"><meta property="og:image:alt" content="Robert Pauls — AI systems, engineered for real work."><meta property="og:type" content="website"><meta property="og:title" content="Robert Pauls — AI Systems Architect"><meta property="og:description" content="AI systems, engineered for real work."><meta property="og:url" content="https://rrpauls.github.io/case-study.html"><meta name="twitter:card" content="summary"><link rel="canonical" href="https://rrpauls.github.io/case-study.html"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="min-h-[1024px] w-full bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="max-w-[1200px] mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- DATELINE & CONTEXTUAL HEADER -->
+      <header class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between border-b border-light-primary pb-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface-variant uppercase" data-design-text-token="label-lg">Riga, Latvia · International Inquiries</span>
+          <span class="font-label text-label-lg text-light-on-surface-variant uppercase" data-design-text-token="label-lg">Case studies &amp; simulations</span>
+          <a href="https://github.com/rrpauls" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-light-on-surface uppercase underline underline-offset-4 hover:bg-light-primary hover:text-light-on-primary px-gutter-xs transition-colors duration-state-change" data-design-text-token="label-lg">github.com/rrpauls</a>
+        </div>
+
+        <div class="flex items-center justify-between py-gutter-sm">
+          <a href="index.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs bg-light-surface text-light-primary border border-light-primary rounded-none uppercase font-label text-label-lg hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Portfolio Dossier</span>
+          </a>
+
+          <p class="font-display text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Robert Pauls</p>
+
+          <a href="index.html#brief" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs bg-light-primary text-light-on-primary border border-light-primary rounded-none uppercase font-label text-label-lg hover:bg-light-surface hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Start a conversation</span>
+          </a>
+        </div>
+
+        <div class="double-rule w-full" aria-hidden="true"></div>
+
+        <!-- REUSABLE CASE STUDY SWITCHER -->
+        <nav aria-label="Case study selector" class="flex items-center justify-between border-b-2 border-light-primary py-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-label text-label-lg text-light-on-surface-variant uppercase mr-gutter-sm" data-design-text-token="label-lg">Active Case:</span>
+            <button type="button" aria-pressed="true" data-case="chat-cms" class="case-tab px-gutter-md py-gutter-xs border border-light-primary bg-light-primary text-light-on-primary font-label text-label-lg uppercase transition-colors duration-state-change cursor-pointer">
+              01 · Chat CMS (AI-Agent Skill)
+            </button>
+            <button type="button" aria-pressed="false" data-case="productshot" class="case-tab px-gutter-md py-gutter-xs border border-light-primary bg-light-surface text-light-on-surface font-label text-label-lg uppercase hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer">
+              02 · ProductShot AI (Public Site)
+            </button>
+            <button type="button" aria-pressed="false" data-case="esra" class="case-tab px-gutter-md py-gutter-xs border border-light-primary bg-light-surface text-light-on-surface font-label text-label-lg uppercase hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer">
+              03 · ESRA Architecture &amp; Agents
+            </button>
+          </div>
+          <span id="case-contrast-note" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            Contrasting: Controlled Git-native skill vs. public product site and illustrative workflow
+          </span>
+        </nav>
+      </header>
+
+      <main id="main-content" class="flex flex-col gap-section">
+
+        <!-- CASE STUDY HERO HEADER -->
+        <section class="border-b-2 border-light-primary pb-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <span id="cs-kicker" class="font-label text-label-lg text-light-on-surface-variant uppercase" data-design-text-token="label-lg">
+              CASE STUDY 01 · PUBLIC AI-AGENT SKILL · GIT-NATIVE WORKFLOW
+            </span>
+            <a id="cs-source-link" href="https://github.com/rrpauls/chat-cms" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs bg-light-surface text-light-on-surface border border-light-primary rounded-none uppercase font-label text-label-lg hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+              <span id="cs-source-label" data-design-text-token="label-lg">github.com/rrpauls/chat-cms</span>
+            </a>
+          </div>
+
+          <h1 id="cs-title" class="font-display text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+            Chat CMS: Controlled conversational editing for Git-based websites.
+          </h1>
+          <p id="cs-subtitle" class="font-headline italic text-headline-sm text-light-on-surface-variant max-w-3xl text-pretty" data-design-text-token="headline-sm">
+            How to let nontechnical site owners update approved content through AI without migrating away from Git or granting unrestricted repository write access.
+          </p>
+        </section>
+
+        <!-- ASYMMETRIC 4:8 CASE STUDY DOSSIER & INTERACTIVE DEMO -->
+        <p class="simulation-note">Interactive demonstrations below are illustrative simulations. They do not execute actions or show live system state.</p><section class="grid grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- LEFT 4-COLUMN STRUCTURED BREAKDOWN -->
+          <div class="col-span-4 flex flex-col gap-gutter-lg">
+            <article class="border-b border-light-primary pb-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface-variant uppercase" data-design-text-token="label-lg">01 · Actual Problem</span>
+              <p id="cs-problem" class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+                Nontechnical website owners struggle to edit content stored in Git repositories, yet migrating to a traditional CMS introduces hosting overhead, and giving an AI agent unrestricted repo access creates unacceptable operational risk.
+              </p>
+            </article>
+
+            <article class="border-b border-light-primary pb-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface-variant uppercase" data-design-text-token="label-lg">02 · Architectural Decisions</span>
+              <p id="cs-decisions" class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+                Introduced declarative site profiles, semantic content addressing, explicit locale selection, strict whitelisted write boundaries, and a Git-native pull-request review flow rather than direct production writes.
+              </p>
+            </article>
+
+            <article class="border-b border-light-primary pb-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface-variant uppercase" data-design-text-token="label-lg">03 · Engineering Challenges</span>
+              <p id="cs-challenges" class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+                Mapping natural-language edit requests to exact semantic targets and locales while enforcing hard path-level write boundaries before any branch or commit is created.
+              </p>
+            </article>
+
+            <article class="border border-light-primary double-box bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface-variant uppercase" data-design-text-token="label-lg">04 · Practical Business Value</span>
+              <p id="cs-value" class="font-body text-body-sm text-light-on-surface text-pretty" data-design-text-token="body-sm">
+                Teams keep their existing Git repository, CI checks, and static deployment pipeline while delegating routine copy updates to nontechnical editors under auditable PR review.
+              </p>
+            </article>
+          </div>
+
+          <!-- RIGHT 8-COLUMN INTERACTIVE LIVE DEMO & ARCHITECTURE STAGE -->
+          <div class="col-span-8 border-l border-light-primary pl-gutter-xl flex flex-col gap-gutter-lg">
+
+            <!-- DEMO PANEL A: CHAT CMS WORKFLOW INSPECTOR -->
+            <div id="demo-chat-cms" class="flex flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between border-b border-light-primary pb-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface-variant uppercase" data-design-text-token="label-lg">Interactive Architecture Walkthrough</span>
+                  <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+                    Simulated Boundary &amp; Git-Native PR Flow
+                  </h2>
+                </div>
+                <span class="font-label text-label-lg border border-light-primary px-gutter-sm py-gutter-xs bg-light-surface-container-low uppercase" data-design-text-token="label-lg">
+                  chat → target → whitelist → PR → CI
+                </span>
+              </div>
+
+              <!-- Scenario Selector -->
+              <div class="border border-light-primary bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-lg text-light-on-surface uppercase" data-design-text-token="label-lg">Select a test instruction to trace the boundary check:</span>
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <button type="button" data-sim="allowed" class="cms-sim-btn text-left p-gutter-sm border border-light-primary bg-light-primary text-light-on-primary font-body text-body-sm cursor-pointer">
+                    &#34;Update the English hero subtitle in site content.&#34;
+                  </button>
+                  <button type="button" data-sim="blocked" class="cms-sim-btn text-left p-gutter-sm border border-light-primary bg-light-surface text-light-on-surface font-body text-body-sm hover:bg-light-surface-container cursor-pointer">
+                    &#34;Modify CI workflow permissions in .github/workflows.&#34;
+                  </button>
+                </div>
+              </div>
+
+              <!-- Trace Output Grid -->
+              <div class="grid grid-cols-2 gap-gutter-md">
+                <div class="border border-light-primary p-gutter-md bg-light-surface flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-lg text-light-on-surface-variant uppercase" data-design-text-token="label-lg">1. Semantic Target &amp; Locale</span>
+                  <p id="cms-target-out" class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">
+                    Profile: marketing-site · Target: hero.subtitle · Locale: en · File: content/en/home.md
+                  </p>
+                </div>
+                <div class="border border-light-primary p-gutter-md bg-light-surface flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-lg text-light-on-surface-variant uppercase" data-design-text-token="label-lg">2. Whitelist Boundary Gate</span>
+                  <p id="cms-gate-out" class="font-body text-body-sm text-light-on-surface font-semibold" data-design-text-token="body-sm">
+                    ALLOWED — Path matches content/en/*.md whitelist.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Simulated Git Diff & Pipeline -->
+              <div class="border border-light-primary bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface uppercase" data-design-text-token="label-lg">3. Git Branch, PR &amp; Verification Trace</span>
+                  <span id="cms-branch-badge" class="font-label text-label-lg text-light-on-surface-variant uppercase" data-design-text-token="label-lg">branch: cms/en-hero-subtitle</span>
+                </div>
+                <pre id="cms-diff-out" class="font-body text-body-sm text-light-on-surface whitespace-pre-wrap overflow-x-auto p-gutter-sm bg-light-surface border border-light-outline-variant">- subtitle: &#34;AI tools for teams.&#34;
++ subtitle: &#34;Controlled AI systems with Git-native review.&#34;
+
+[simulated PR] → [simulated CI] → [preview] → [verification]</pre>
+              </div>
+            </div>
+
+            <!-- DEMO PANEL B: PRODUCTSHOT AI PIPELINE INSPECTOR (HIDDEN BY DEFAULT) -->
+            <div id="demo-productshot" class="hidden flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between border-b border-light-primary pb-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface-variant uppercase" data-design-text-token="label-lg">Illustrative pipeline simulation</span>
+                  <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+                    ProductShot AI: Illustrative Generation Architecture
+                  </h2>
+                </div>
+                <a href="https://productshot-ai.fly.dev" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg border border-light-primary px-gutter-md py-gutter-xs bg-light-primary text-light-on-primary uppercase hover:bg-light-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">
+                  Open Product Site →
+                </a>
+              </div>
+
+              <!-- Interactive Surface & Preset Controls -->
+              <div class="border border-light-primary bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-lg text-light-on-surface uppercase" data-design-text-token="label-lg">1. Select Client Surface</span>
+                  <div class="flex gap-gutter-xs">
+                    <button type="button" data-ps-surface="web" class="ps-surface-btn px-gutter-md py-gutter-xs border border-light-primary bg-light-primary text-light-on-primary font-label text-label-lg uppercase cursor-pointer">Web App</button>
+                    <button type="button" data-ps-surface="telegram" class="ps-surface-btn px-gutter-md py-gutter-xs border border-light-primary bg-light-surface text-light-on-surface font-label text-label-lg uppercase cursor-pointer">Telegram Mini App</button>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between border-t border-light-outline-variant pt-gutter-sm">
+                  <span class="font-label text-label-lg text-light-on-surface uppercase" data-design-text-token="label-lg">2. Commercial Framing Preset</span>
+                  <div class="flex gap-gutter-xs">
+                    <button type="button" data-ps-preset="catalog" class="ps-preset-btn px-gutter-sm py-gutter-xs border border-light-primary bg-light-primary text-light-on-primary font-label text-label-lg uppercase cursor-pointer">Clean Catalog</button>
+                    <button type="button" data-ps-preset="editorial" class="ps-preset-btn px-gutter-sm py-gutter-xs border border-light-primary bg-light-surface text-light-on-surface font-label text-label-lg uppercase cursor-pointer">Advertising Scene</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Deterministic Prompt Compiler & Job Persistence Trace -->
+              <div class="grid grid-cols-2 gap-gutter-md">
+                <div class="border border-light-primary p-gutter-md bg-light-surface flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-lg text-light-on-surface-variant uppercase" data-design-text-token="label-lg">Deterministic Prompt Compilation</span>
+                  <pre id="ps-prompt-out" class="font-body text-body-sm text-light-on-surface whitespace-pre-wrap bg-light-surface-container-low p-gutter-sm border border-light-outline-variant">surface: web_client
+preset: clean_catalog_studio
+preserve_subject: true
+lighting: neutral_softbox</pre>
+                </div>
+                <div class="border border-light-primary p-gutter-md bg-light-surface flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-lg text-light-on-surface-variant uppercase" data-design-text-token="label-lg">Persistent Job &amp; Coin Ledger</span>
+                  <pre id="ps-job-out" class="font-body text-body-sm text-light-on-surface whitespace-pre-wrap bg-light-surface-container-low p-gutter-sm border border-light-outline-variant">job_state: queued → generating → stored
+accounting: coin_debit_on_commit
+note: simulated workflow, not live status</pre>
+                </div>
+              </div>
+
+              <div class="border border-light-outline-variant p-gutter-md bg-light-surface">
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Factual note: The controls above are a conceptual simulation, not live system telemetry. The public product site is accessible; image generation has not been independently verified.
+                </p>
+              </div>
+            </div>
+
+            <!-- DEMO PANEL C: ESRA ARCHITECTURE & AGENTS DEEP-DIVE (HIDDEN BY DEFAULT) -->
+            <div id="demo-esra" class="hidden flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between border-b border-light-primary pb-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface-variant uppercase" data-design-text-token="label-lg">Specification &amp; Runtime Deep-Dive</span>
+                  <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+                    ESRA 1.2 Protocol &amp; ESRA Agents implementation
+                  </h2>
+                </div>
+                <a href="https://github.com/rrpauls/esra-agents" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg border border-light-primary px-gutter-md py-gutter-xs bg-light-surface text-light-on-surface uppercase hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change" data-design-text-token="label-lg">
+                  ESRA Agents Repo →
+                </a>
+              </div>
+
+              <div class="border border-light-primary bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-lg text-light-on-surface uppercase" data-design-text-token="label-lg">Select layer to inspect:</span>
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <button type="button" data-esra-layer="spec" class="esra-layer-btn text-left p-gutter-sm border border-light-primary bg-light-primary text-light-on-primary font-body text-body-sm cursor-pointer">
+                    ESRA 1.2: Loop Execution &amp; Conformance
+                  </button>
+                  <button type="button" data-esra-layer="agents" class="esra-layer-btn text-left p-gutter-sm border border-light-primary bg-light-surface text-light-on-surface font-body text-body-sm hover:bg-light-surface-container cursor-pointer">
+                    ESRA Agents : Host-Adapter Portability
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-md">
+                <div class="border border-light-primary p-gutter-md bg-light-surface flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-lg text-light-on-surface-variant uppercase" data-design-text-token="label-lg">Core Contract &amp; Mechanism</span>
+                  <pre id="esra-contract-out" class="font-body text-body-sm text-light-on-surface whitespace-pre-wrap bg-light-surface-container-low p-gutter-sm border border-light-outline-variant">spec: ESRA 1.2 (runtime-neutral)
+loop: contract → experiment → evidence → promote
+tests: conformance suite verifies state deltas</pre>
+                </div>
+                <div class="border border-light-primary p-gutter-md bg-light-surface flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-lg text-light-on-surface-variant uppercase" data-design-text-token="label-lg">Safety &amp; Verification Boundary</span>
+                  <pre id="esra-guard-out" class="font-body text-body-sm text-light-on-surface whitespace-pre-wrap bg-light-surface-container-low p-gutter-sm border border-light-outline-variant">improvement: evidence-based, never presumed
+scope: bounded experiments only
+failed conformance: evaluate before promotion</pre>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- CONTRASTING COMPARISON TABLE (REUSABLE ARCHITECTURAL SUMMARY) -->
+        <section class="border-t-4 border-light-primary pt-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-light-primary pb-gutter-sm">
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+              Architectural Contrast: Skill vs. Full-Stack Product
+            </h2>
+            <span class="font-label text-label-lg text-light-on-surface-variant uppercase" data-design-text-token="label-lg">
+              Evidence &amp; Scope Comparison
+            </span>
+          </div>
+
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b-2 border-light-primary">
+                <th class="py-gutter-sm pr-gutter-md font-label text-label-lg text-light-on-surface uppercase" data-design-text-token="label-lg">Dimension</th>
+                <th class="py-gutter-sm pr-gutter-md font-label text-label-lg text-light-on-surface uppercase" data-design-text-token="label-lg">Chat CMS</th>
+                <th class="py-gutter-sm font-label text-label-lg text-light-on-surface uppercase" data-design-text-token="label-lg">ProductShot AI</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr>
+                <td class="py-gutter-md pr-gutter-md font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Delivery Form</td>
+                <td class="py-gutter-md pr-gutter-md font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Public AI-agent skill integrating with existing Git repos</td>
+                <td class="py-gutter-md font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Public product site; generation unverified</td>
+              </tr>
+              <tr>
+                <td class="py-gutter-md pr-gutter-md font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Control Mechanism</td>
+                <td class="py-gutter-md pr-gutter-md font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Whitelisted write boundaries + Git PR &amp; CI verification</td>
+                <td class="py-gutter-md font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Illustrative architecture; implementation unverified</td>
+              </tr>
+              <tr>
+                <td class="py-gutter-md pr-gutter-md font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Primary Value</td>
+                <td class="py-gutter-md pr-gutter-md font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Controlled content updates without CMS migration or unrestricted AI access</td>
+                <td class="py-gutter-md font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Product imagery is the stated purpose; generation unverified</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+      </main>
+
+      <!-- IMPRINT FOOTER -->
+      <footer class="border-t-2 border-light-primary pt-gutter-md flex items-center justify-between">
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+          Robert Pauls · Independent Software Engineer &amp; AI Systems Architect · Latvia
+        </span>
+        <div class="flex items-center gap-gutter-md">
+          <a href="index.html" class="font-label text-label-lg text-light-on-surface uppercase underline underline-offset-4" data-design-text-token="label-lg">Portfolio</a>
+          <a href="https://github.com/rrpauls/chat-cms" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-light-on-surface uppercase underline underline-offset-4" data-design-text-token="label-lg">Chat CMS</a>
+          <a href="https://productshot-ai.fly.dev" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-light-on-surface uppercase underline underline-offset-4" data-design-text-token="label-lg">ProductShot AI</a>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var cases = {
+        'chat-cms': {
+          kicker: 'CASE STUDY 01 · PUBLIC AI-AGENT SKILL · GIT-NATIVE WORKFLOW',
+          title: 'Chat CMS: Controlled conversational editing for Git-based websites.',
+          subtitle: 'How to let nontechnical site owners update approved content through AI without migrating away from Git or granting unrestricted repository write access.',
+          sourceLink: 'https://github.com/rrpauls/chat-cms',
+          sourceLabel: 'github.com/rrpauls/chat-cms',
+          problem: 'Nontechnical website owners struggle to edit content stored in Git repositories, yet migrating to a traditional CMS introduces hosting overhead, and giving an AI agent unrestricted repo access creates unacceptable operational risk.',
+          decisions: 'Introduced declarative site profiles, semantic content addressing, explicit locale selection, strict whitelisted write boundaries, and a Git-native pull-request review flow rather than direct production writes.',
+          challenges: 'Mapping natural-language edit requests to exact semantic targets and locales while enforcing hard path-level write boundaries before any branch or commit is created.',
+          value: 'Teams keep their existing Git repository, CI checks, and static deployment pipeline while delegating routine copy updates to nontechnical editors under auditable PR review.'
+        },
+        'productshot': {
+          kicker: 'CASE STUDY 02 · PUBLIC PRODUCT SITE · CONCEPTUAL PIPELINE',
+          title: 'ProductShot AI: Commercial product imagery from uploaded photos.',
+          subtitle: 'A conceptual walkthrough of an AI product-imagery workflow. The public product site is accessible; generation is not verified here.',
+          sourceLink: 'https://productshot-ai.fly.dev',
+          sourceLabel: 'productshot-ai.fly.dev',
+          problem: 'E-commerce teams and sellers need commercial-grade catalog and advertising images from raw product photos without booking studio shoots or managing fragile prompt engineering.',
+          decisions: 'The illustration explores possible client surfaces, prompt preparation and generation jobs.',
+          challenges: 'Designing reproducible image-generation workflows and communicating their limitations.',
+          value: 'Illustrates how an AI image workflow might be structured; the controls do not operate the product.'
+        },
+        'esra': {
+          kicker: 'CASE STUDY 03 · PUBLIC SPEC 1.2 & PUBLIC IMPLEMENTATION',
+          title: 'ESRA Architecture & ESRA Agents: Observable reflective loops.',
+          subtitle: 'Making agent self-improvement testable and portable across hosts without embedding host-specific assumptions in the core runtime.',
+          sourceLink: 'https://github.com/rrpauls/esra',
+          sourceLabel: 'github.com/rrpauls/esra',
+          problem: 'Agent improvement is often presumed rather than tested, and reflective workflows frequently couple tightly to a single host harness or vendor runtime.',
+          decisions: 'Separated a runtime-neutral specification (ESRA 1.2: loop protocol, data contracts, conformance tests) from ESRA Agents (six selective skills, shared runtime, portable evidence records, thin host adapters).',
+          challenges: 'Ensuring bounded experiments and guarded self-correction remain verifiable and host-independent across different execution environments.',
+          value: 'Provides engineering teams with auditable contracts and portable evidence records before promoting any autonomous system change.'
+        }
+      };
+
+      var caseTabs = document.querySelectorAll('.case-tab');
+      var demoCms = document.getElementById('demo-chat-cms');
+      var demoPs = document.getElementById('demo-productshot');
+      var demoEsra = document.getElementById('demo-esra');
+
+      function selectCase(key) {
+        var d = cases[key];
+        if (!d) return;
+
+        caseTabs.forEach(function (t) {
+          if (t.getAttribute('data-case') === key) {
+            t.setAttribute('aria-pressed', 'true');
+            t.classList.remove('bg-light-surface', 'text-light-on-surface');
+            t.classList.add('bg-light-primary', 'text-light-on-primary');
+          } else {
+            t.setAttribute('aria-pressed', 'false');
+            t.classList.remove('bg-light-primary', 'text-light-on-primary');
+            t.classList.add('bg-light-surface', 'text-light-on-surface');
+          }
+        });
+
+        document.getElementById('cs-kicker').textContent = d.kicker;
+        document.getElementById('cs-title').textContent = d.title;
+        document.getElementById('cs-subtitle').textContent = d.subtitle;
+        document.getElementById('cs-source-link').setAttribute('href', d.sourceLink);
+        document.getElementById('cs-source-label').textContent = d.sourceLabel;
+        document.getElementById('cs-problem').textContent = d.problem;
+        document.getElementById('cs-decisions').textContent = d.decisions;
+        document.getElementById('cs-challenges').textContent = d.challenges;
+        document.getElementById('cs-value').textContent = d.value;
+
+        [demoCms, demoPs, demoEsra].forEach(function (el) {
+          if (el) {
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+          }
+        });
+        var active = key === 'chat-cms' ? demoCms : (key === 'productshot' ? demoPs : demoEsra);
+        if (active) {
+          active.classList.remove('hidden');
+          active.classList.add('flex');
+        }
+      }
+
+      caseTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          selectCase(tab.getAttribute('data-case'));
+        });
+      });
+
+      var params = new URLSearchParams(window.location.search);
+      var initialCase = params.get('case');
+      if (initialCase && Object.hasOwn(cases, initialCase)) {
+        selectCase(initialCase);
+      }
+
+      // ESRA layer toggle
+      var esraContractOut = document.getElementById('esra-contract-out');
+      var esraGuardOut = document.getElementById('esra-guard-out');
+      document.querySelectorAll('.esra-layer-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var layer = btn.getAttribute('data-esra-layer');
+          document.querySelectorAll('.esra-layer-btn').forEach(function (b) {
+            b.classList.remove('bg-light-primary', 'text-light-on-primary');
+            b.classList.add('bg-light-surface', 'text-light-on-surface');
+          });
+          btn.classList.remove('bg-light-surface', 'text-light-on-surface');
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+          if (layer === 'spec') {
+            esraContractOut.textContent = 'spec: ESRA 1.2 (runtime-neutral)\nloop: contract → experiment → evidence → promote\ntests: conformance suite verifies state deltas';
+            esraGuardOut.textContent = 'improvement: evidence-based, never presumed\nscope: bounded experiments only\nfailed conformance: evaluate before promotion';
+          } else {
+            esraContractOut.textContent = 'impl: ESRA Agents public implementation\nskills: 6 selective skills on shared runtime\nadapters: thin host adapters + portable records';
+            esraGuardOut.textContent = 'portability: host adapters isolate runtime differences\nguards: guarded self-correction gates\nevidence: portable records; host support varies';
+          }
+        });
+      });
+
+      // Chat CMS simulation toggle
+      var cmsBtns = document.querySelectorAll('.cms-sim-btn');
+      var targetOut = document.getElementById('cms-target-out');
+      var gateOut = document.getElementById('cms-gate-out');
+      var branchBadge = document.getElementById('cms-branch-badge');
+      var diffOut = document.getElementById('cms-diff-out');
+
+      cmsBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-sim');
+          cmsBtns.forEach(function (b) {
+            b.classList.remove('bg-light-primary', 'text-light-on-primary');
+            b.classList.add('bg-light-surface', 'text-light-on-surface');
+          });
+          btn.classList.remove('bg-light-surface', 'text-light-on-surface');
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+
+          if (mode === 'allowed') {
+            targetOut.textContent = 'Profile: marketing-site · Target: hero.subtitle · Locale: en · File: content/en/home.md';
+            gateOut.textContent = 'ALLOWED — Path matches content/en/*.md whitelist.';
+            branchBadge.textContent = 'branch: cms/en-hero-subtitle';
+            diffOut.textContent = '- subtitle: "AI tools for teams."\n+ subtitle: "Controlled AI systems with Git-native review."\n\n[simulated PR] → [simulated CI] → [preview] → [verification]';
+          } else {
+            targetOut.textContent = 'Requested path: .github/workflows/deploy.yml (outside site profile)';
+            gateOut.textContent = 'BLOCKED — Path rejected by whitelist write boundary.';
+            branchBadge.textContent = 'no branch created';
+            diffOut.textContent = 'ERROR: Write boundary violation.\nTarget ".github/workflows/deploy.yml" is not in whitelisted content paths.\nNo branch, commit, or PR was generated.';
+          }
+        });
+      });
+
+      // ProductShot AI simulation toggle
+      var psSurface = 'web_client';
+      var psPreset = 'clean_catalog_studio';
+      var psPromptOut = document.getElementById('ps-prompt-out');
+      var psJobOut = document.getElementById('ps-job-out');
+
+      function updatePs() {
+        var lighting = psPreset === 'clean_catalog_studio' ? 'neutral_softbox' : 'directional_editorial';
+        psPromptOut.textContent = 'surface: ' + psSurface + '\npreset: ' + psPreset + '\npreserve_subject: true\nlighting: ' + lighting;
+        psJobOut.textContent = 'surface_adapter: ' + psSurface + '\njob_state: queued → generating → stored\naccounting: coin_debit_on_commit';
+      }
+
+      document.querySelectorAll('.ps-surface-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          psSurface = btn.getAttribute('data-ps-surface') === 'web' ? 'web_client' : 'telegram_mini_app';
+          document.querySelectorAll('.ps-surface-btn').forEach(function (b) {
+            b.classList.remove('bg-light-primary', 'text-light-on-primary');
+            b.classList.add('bg-light-surface', 'text-light-on-surface');
+          });
+          btn.classList.remove('bg-light-surface', 'text-light-on-surface');
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+          updatePs();
+        });
+      });
+
+      document.querySelectorAll('.ps-preset-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          psPreset = btn.getAttribute('data-ps-preset') === 'catalog' ? 'clean_catalog_studio' : 'advertising_lifestyle_scene';
+          document.querySelectorAll('.ps-preset-btn').forEach(function (b) {
+            b.classList.remove('bg-light-primary', 'text-light-on-primary');
+            b.classList.add('bg-light-surface', 'text-light-on-surface');
+          });
+          btn.classList.remove('bg-light-surface', 'text-light-on-surface');
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+          updatePs();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
