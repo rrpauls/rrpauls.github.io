@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rrpauls.github.io/sitemap.xml
