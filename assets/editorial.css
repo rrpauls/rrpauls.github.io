@@ -2,3 +2,5 @@
 @media(min-width:801px){.hero{padding-top:75px;padding-bottom:85px}.hero h1{font-size:clamp(3.1rem,5.1vw,5.25rem);margin:20px 0 24px}.actions{margin-top:24px}}
 
 .case-sources{display:flex;flex-wrap:wrap;gap:24px}
+
+.contact .email-help{font-size:15px;line-height:1.55;color:var(--ink)}
