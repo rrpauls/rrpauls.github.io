@@ -1,1 +1,307 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Инженерные кейсы — Robert Pauls</title><meta name="description" content="Инженерные кейсы: Chat CMS, ProductShot AI, архитектура ESRA и ESRA Agents."><link rel="canonical" href="https://rrpauls.github.io/case-study.ru.html"><link rel="alternate" hreflang="en" href="https://rrpauls.github.io/case-study.html"><link rel="alternate" hreflang="ru" href="https://rrpauls.github.io/case-study.ru.html"><link rel="alternate" hreflang="lv" href="https://rrpauls.github.io/case-study.lv.html"><link rel="alternate" hreflang="x-default" href="https://rrpauls.github.io/case-study.html"><meta property="og:type" content="website"><meta property="og:url" content="https://rrpauls.github.io/case-study.ru.html"><meta property="og:title" content="Инженерные кейсы — Robert Pauls"><meta property="og:description" content="Инженерные кейсы: Chat CMS, ProductShot AI, архитектура ESRA и ESRA Agents."><meta property="og:image" content="https://rrpauls.github.io/assets/og-v11.png"><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/editorial.css"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet"></head><body><a class="skip" href="#main">Перейти к содержимому</a><header class="header wrap"><a class="brand" href="index.ru.html">Роберт Паулс <span>Инженер-программист и архитектор систем искусственного интеллекта</span></a><nav aria-label="Основная навигация"><a href="index.ru.html#work">Избранные проекты</a><a href="case-study.ru.html">Кейсы</a><a href="index.ru.html#services">Услуги</a><a class="nav-contact" href="index.ru.html#contact">Связаться ↗</a></nav></header><main id="main" class="wrap"><div class="case-nav" aria-label="Кейсы"><span>Кейсы</span><a href="?case=chat-cms" data-nav="chat-cms">Chat CMS</a><a href="?case=productshot" data-nav="productshot">ProductShot AI</a><a href="?case=esra" data-nav="esra">ESRA и Agents</a></div><article class="case" data-case="chat-cms" ><div class="case-hero"><p class="eyebrow">Кейс / 01 · Навык агента с открытым кодом</p><h1>Chat CMS</h1><p class="case-sub">Контролируемое редактирование Git-сайтов через диалог.</p><a class="external" href="https://github.com/rrpauls/chat-cms">Посмотреть открытый код ↗</a></div><div class="story"><div><p class="eyebrow">01 / Проблема</p><h2>Задача</h2></div><p>Владелец сайта хочет менять контент, не изучая Git. Неограниченный доступ ИИ к редактированию создаёт риск, а переход на обычную CMS может быть излишним.</p></div><div class="story"><div><p class="eyebrow">02 / Решение</p><h2>Как устроено решение</h2></div><p>В отличие от обычного агента, которому можно поручить изменить любой файл репозитория, Chat CMS сопоставляет запрос с декларативным профилем сайта: классами контента, семантическими ключами, разрешёнными путями и языками. Изменения требуют авторизации и проходят через ветку и проверку PR в Git; дополнительных гарантий среды выполнения здесь не предполагается.</p></div><div class="architecture"><div class="section-heading"><div><p class="eyebrow">03 / Архитектура</p><h2>Как всё связано.</h2></div><p>Упрощённая схема системы, которая показывает её границы.</p></div><div class="flow"><div><span>01</span><strong>Авторизация</strong></div><div><span>02</span><strong>Определить контент и язык</strong></div><div><span>03</span><strong>Проверить профиль сайта</strong></div><div><span>04</span><strong>Ветка и PR</strong></div><div><span>05</span><strong>Проверки, развёртывание и подтверждение</strong></div></div></div><div class="story"><div><p class="eyebrow">04 / Подтверждения</p><h2>Что подтверждает работа</h2></div><p>В опубликованном навыке описаны профиль сайта и процесс проверки. Кодовое слово защищает от случайного доступа; разрешения платформы и аутентификацию должна обеспечивать интеграция.</p></div><div class="story"><div><p class="eyebrow">05 / Практическая ценность</p><h2>Зачем это нужно</h2></div><p>Обычные обновления контента можно выполнять в существующем процессе Git, не перенося сайт в отдельную CMS.</p></div><section class="demo"><p class="eyebrow">Интерактивный обзор · симуляция</p><h2>Изучите границы доступа.</h2><p>Эта модель служит примером: она не выполняет действий и не показывает состояние работающей системы.</p><div class="demo-buttons"><button type="button" aria-pressed="false" data-result="Разрешённый сценарий (симуляция): запрос «Обновить подзаголовок главного экрана (en)» → авторизация → профиль сайта сопоставляет ключ с разрешённым путём content/en/home.json → создаются ветка и PR для проверок и рассмотрения.">Разрешённое изменение контента</button><button type="button" aria-pressed="false" data-result="Защищённый сценарий (симуляция): запрос «Изменить процесс развёртывания» → авторизация → .github/workflows/pages.yml находится вне разрешённых путей → запрос блокируется до создания ветки; требуется PR разработчика.">Изменение защищённого процесса</button></div><p class="demo-result" aria-live="polite">Выберите вариант, чтобы продолжить.</p></section><div class="next"><div><p class="eyebrow">Смотреть дальше</p><a href="case-study.ru.html?case=productshot">Далее: ProductShot AI →</a></div><a class="button" href="index.ru.html#contact">Обсудить похожий проект ↗</a></div></article><article class="case" data-case="productshot" hidden><div class="case-hero"><p class="eyebrow">Кейс / 02 · Развёрнутое приложение · реализованный процесс генерации</p><h1>ProductShot AI</h1><p class="case-sub">Предметная фотография с помощью ИИ.</p><a class="external" href="https://productshot-ai.fly.dev">Открыть приложение ↗</a></div><div class="story"><div><p class="eyebrow">01 / Проблема</p><h2>Задача</h2></div><p>Продавцам в интернете нужны единообразные изображения для каталогов и рекламы, но работу с промптами и повторное редактирование сложно стандартизировать.</p></div><div class="story"><div><p class="eyebrow">02 / Решение</p><h2>Как устроено решение</h2></div><p>Приложение объединяет веб- и Telegram-интерфейсы, детерминированную сборку промптов, устойчивые задания обработки, поставщиков генерации изображений и учёт монет.</p></div><div class="architecture"><div class="section-heading"><div><p class="eyebrow">03 / Архитектура</p><h2>Как всё связано.</h2></div><p>Упрощённая схема системы, которая показывает её границы.</p></div><div class="flow"><div><span>01</span><strong>Веб / Telegram</strong></div><div><span>02</span><strong>Создание задания и резервирование монет</strong></div><div><span>03</span><strong>Постоянный обработчик</strong></div><div><span>04</span><strong>Процесс выбранного уровня и провайдер</strong></div><div><span>05</span><strong>Созданные файлы изображений</strong></div></div><p class="small">Окончательная ошибка → идемпотентный возврат. Сохранение изображения — цель промпта, а не гарантия.</p></div><div class="story"><div><p class="eyebrow">04 / Подтверждения</p><h2>Что подтверждает работа</h2></div><p>Реализация включает генерацию за один проход и процесс с выделением объекта и последующим созданием вариантов. Создание задания и резервирование монет атомарны; окончательная ошибка запускает идемпотентный возврат.</p></div><div class="story"><div><p class="eyebrow">05 / Практическая ценность</p><h2>Зачем это нужно</h2></div><p>Структурированный процесс помогает создавать изображения товаров, не собирая промпты и не управляя отдельными вызовами моделей вручную.</p></div><section class="demo"><p class="eyebrow">Интерактивный обзор · симуляция</p><h2>Изучите процесс.</h2><p>Эта модель служит примером: она не выполняет действий и не показывает состояние работающей системы.</p><div class="demo-buttons"><button type="button" aria-pressed="false" data-result="Один проход: в очереди → анализ → генерация → завершено. Окончательная ошибка → идемпотентный возврат.">Один проход</button><button type="button" aria-pressed="false" data-result="Выделение объекта → варианты: в очереди → анализ → генерация → завершено. Окончательная ошибка → идемпотентный возврат.">Выделение объекта и варианты</button></div><p class="demo-result" aria-live="polite">Выберите вариант, чтобы продолжить.</p></section><div class="next"><div><p class="eyebrow">Смотреть дальше</p><a href="case-study.ru.html?case=esra">Далее: ESRA и ESRA Agents →</a></div><a class="button" href="index.ru.html#contact">Обсудить похожий проект ↗</a></div></article><article class="case" data-case="esra" hidden><div class="case-hero"><p class="eyebrow">Кейс / 03 · Опубликованная спецификация · реализация с открытым кодом</p><h1>ESRA и ESRA Agents</h1><p class="case-sub">От спецификации улучшений к переносимым инструментам агентов.</p><div class="case-sources"><a class="external" href="https://rrpauls.github.io/esra-website/">Сайт ESRA ↗</a><a class="external" href="https://rrpauls.github.io/esra-website/#playground">Интерактивная площадка ↗</a><a class="external" href="https://rrpauls.github.io/esra-website/assessment.html">Навигатор интеграции ↗</a><a class="external" href="https://github.com/rrpauls/esra">Спецификация ESRA ↗</a><a class="external" href="https://github.com/rrpauls/esra-agents">Репозиторий ESRA Agents ↗</a></div></div><div class="story"><div><p class="eyebrow">01 / Проблема</p><h2>Задача</h2></div><p>Видимое улучшение агента бывает сложно отличить от непроверенных изменений, а инструменты, привязанные к платформе, затрудняют повторное использование и проверку.</p></div><div class="story"><div><p class="eyebrow">02 / Решение</p><h2>Как устроено решение</h2></div><p>ESRA 1.2 определяет протокол улучшения и контракты данных. ESRA Agents предоставляет переносимое ядро и адаптеры платформ с отдельными тактическим, наблюдательным и стратегическим циклами.</p></div><div class="architecture"><div class="section-heading"><div><p class="eyebrow">03 / Архитектура</p><h2>Как всё связано.</h2></div><p>Упрощённая схема системы, которая показывает её границы.</p></div><div class="flow"><div><span>01</span><strong>Наблюдение</strong></div><div><span>02</span><strong>Рефлексия и предложения</strong></div><div><span>03</span><strong>Согласование ценностей</strong></div><div><span>04</span><strong>Ограниченный эксперимент</strong></div><div><span>05</span><strong>Интеграция и обучение</strong></div><div><span>06</span><strong>Метааудит</strong></div></div><p class="small">Упрощённая схема цикла ESRA 1.2: глубокий анализ необязателен, согласование ценностей предшествует эксперименту.</p></div><div class="story"><div><p class="eyebrow">04 / Подтверждения</p><h2>Что подтверждает работа</h2></div><p>Спецификация определяет требования; их соблюдение зависит от реализации и платформы. Тактическое вмешательство включается по желанию и ограничено, наблюдение во время задачи не направляет работу агента, а стратегические изменения требуют отдельной оценки и допуска к применению.</p></div><div class="story"><div><p class="eyebrow">05 / Практическая ценность</p><h2>Зачем это нужно</h2></div><p>Понятный подход к наблюдению за поведением, оценке изменений и сохранению данных, необходимых для их принятия или отклонения.</p></div><section class="demo"><p class="eyebrow">Интерактивный обзор · симуляция</p><h2>Изучите три цикла.</h2><p>Эта модель служит примером: она не выполняет действий и не показывает состояние работающей системы. Полная детерминированная симуляция и инструмент оценки готовности платформы доступны здесь: <a class="external" href="https://rrpauls.github.io/esra-website/#playground">Интерактивная площадка ESRA ↗</a> и <a class="external" href="https://rrpauls.github.io/esra-website/assessment.html">Навигатор интеграции ↗</a>.</p><div class="demo-buttons"><button type="button" aria-pressed="false" data-result="Тактический Joker: ограниченное вмешательство во время работы, включаемое по желанию; исполнитель сохраняет управление выполнением.">Тактический</button><button type="button" aria-pressed="false" data-result="Наблюдение во время задачи: сбор данных по умолчанию без управления исполнителем.">Наблюдение</button><button type="button" aria-pressed="false" data-result="Стратегический цикл: изменения между сессиями требуют отдельной оценки и допуска к применению.">Стратегический</button></div><p class="demo-result" aria-live="polite">Выберите вариант, чтобы продолжить.</p></section><div class="next"><div><p class="eyebrow">Смотреть дальше</p><a href="case-study.ru.html?case=chat-cms">Далее: Chat CMS →</a></div><a class="button" href="index.ru.html#contact">Обсудить похожий проект ↗</a></div></article></main><footer class="wrap footer"><span>Robert Pauls · Латвия · Удалённо по всему миру</span><a href="https://github.com/rrpauls">GitHub ↗</a></footer><script src="assets/editorial.js"></script><script src="assets/language.js"></script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESRA и ESRA Agents — Кейс — Roberts Pauls</title>
+  <meta name="description" content="Инженерные кейсы: архитектура ESRA и ESRA Agents, Chat CMS и ProductShot AI.">
+  <meta name="theme-color" content="#f8f5ed">
+  <link rel="canonical" href="https://rrpauls.github.io/case-study.ru.html">
+  <link rel="alternate" hreflang="en" href="https://rrpauls.github.io/case-study.html">
+  <link rel="alternate" hreflang="ru" href="https://rrpauls.github.io/case-study.ru.html">
+  <link rel="alternate" hreflang="lv" href="https://rrpauls.github.io/case-study.lv.html">
+  <link rel="alternate" hreflang="x-default" href="https://rrpauls.github.io/case-study.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rrpauls.github.io/case-study.ru.html">
+  <meta property="og:title" content="Инженерные кейсы — Roberts Pauls">
+  <meta property="og:description" content="Инженерные кейсы: архитектура ESRA и ESRA Agents, Chat CMS и ProductShot AI.">
+  <meta property="og:image" content="https://rrpauls.github.io/assets/og-v11.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Инженерные кейсы — Roberts Pauls">
+  <meta name="twitter:description" content="Инженерные кейсы: архитектура ESRA и ESRA Agents, Chat CMS и ProductShot AI.">
+  <meta name="twitter:image" content="https://rrpauls.github.io/assets/og-v11.png">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/editorial.css">
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержимому</a>
+  <header class="header wrap">
+    <a class="brand" href="index.ru.html">Roberts Pauls <span>Разработчик и архитектор ИИ-систем</span></a>
+    <div class="header-nav">
+      <nav class="main-nav" aria-label="Основная">
+        <a href="index.ru.html#work">Избранные проекты</a>
+        <a href="case-study.ru.html" aria-current="page">Кейсы</a>
+        <a href="index.ru.html#services">Услуги</a>
+        <a class="nav-contact" href="index.ru.html#contact"><span class="nowrap-tail">Связаться&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a>
+      </nav>
+      <nav class="language-switcher" aria-label="Язык">
+        <a href="case-study.html" hreflang="en" lang="en">EN</a>
+        <a href="case-study.ru.html" hreflang="ru" lang="ru" aria-current="page">RU</a>
+        <a href="case-study.lv.html" hreflang="lv" lang="lv">LV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="case-nav" aria-label="Кейсы">
+      <span>Кейсы</span>
+      <a href="?case=esra" data-nav="esra">ESRA и ESRA Agents</a>
+      <a href="?case=chat-cms" data-nav="chat-cms">Chat CMS</a>
+      <a href="?case=productshot" data-nav="productshot">ProductShot AI</a>
+    </div>
+
+    <article class="case" data-case="esra">
+      <div class="case-hero">
+        <p class="eyebrow">Кейс / 01 · Открытая спецификация · Реализация с открытым кодом (предварительный релиз)</p>
+        <h1>ESRA и ESRA Agents</h1>
+        <p class="case-sub">От спецификации улучшений к переносимым инструментам агентов.</p>
+        <div class="case-sources">
+          <a class="external" href="https://rrpauls.github.io/esra-website/index.ru.html" target="_blank" rel="noopener noreferrer">Сайт <span class="nowrap-tail">ESRA&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>
+          <a class="external" href="https://rrpauls.github.io/esra-website/index.ru.html#playground" target="_blank" rel="noopener noreferrer">Интерактивный <span class="nowrap-tail">симулятор&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>
+          <a class="external" href="https://rrpauls.github.io/esra-website/assessment.ru.html" target="_blank" rel="noopener noreferrer">Навигатор <span class="nowrap-tail">интеграции&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>
+          <a class="external" href="https://github.com/rrpauls/esra" target="_blank" rel="noopener noreferrer">Спецификация <span class="nowrap-tail">ESRA&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>
+          <a class="external" href="https://github.com/rrpauls/esra-agents" target="_blank" rel="noopener noreferrer">Репозиторий ESRA <span class="nowrap-tail">Agents&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>
+        </div>
+      </div>
+
+      <div class="story">
+        <div>
+          <p class="eyebrow">01 / Проблема</p>
+          <h2>Задача</h2>
+        </div>
+        <p>Видимое улучшение агента бывает сложно отличить от непроверенных изменений, а инструменты, привязанные к конкретному хосту, затрудняют повторное использование и проверку.</p>
+      </div>
+
+      <div class="story" id="implementation">
+        <div>
+          <p class="eyebrow">02 / Решение</p>
+          <h2>Как устроено решение</h2>
+        </div>
+        <p>ESRA 1.2 определяет протокол улучшения и контракты данных. ESRA Agents предоставляет переносимое ядро и адаптеры хостов с отдельными тактическим, наблюдательным и стратегическим циклами.</p>
+      </div>
+
+      <div class="architecture">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">03 / Архитектура</p>
+            <h2>Как всё связано</h2>
+          </div>
+          <p>Канонический восьмиэтапный цикл ESRA 1.2, связывающий наблюдение, согласование, ограниченный эксперимент, оценку и вывод.</p>
+        </div>
+        <div class="flow flow-8">
+          <div><span>01</span><strong>Наблюдение</strong></div>
+          <div><span>02</span><strong>Запуск</strong></div>
+          <div><span>03</span><strong>Гипотеза</strong></div>
+          <div><span>04</span><strong>Согласование</strong></div>
+          <div><span>05</span><strong>Эксперимент</strong></div>
+          <div><span>06</span><strong>Оценка</strong></div>
+          <div><span>07</span><strong>Внедрение</strong></div>
+          <div><span>08</span><strong>Вывод</strong></div>
+        </div>
+        <p class="small">Канонический восьмиэтапный цикл ESRA 1.2: рутинные задачи завершаются на этапе запуска, согласование предшествует эксперименту, а внедрение требует явного разрешения.</p>
+      </div>
+
+      <div class="story">
+        <div>
+          <p class="eyebrow">04 / Подтверждения</p>
+          <h2>Что подтверждает работа</h2>
+        </div>
+        <p>Спецификация определяет требования; их соблюдение зависит от реализации и хоста. Тактическое вмешательство включается по выбору и ограничено, наблюдение во время задачи не вмешивается в действия агента, а стратегические изменения требуют отдельной оценки и допуска к применению.</p>
+      </div>
+
+      <div class="story">
+        <div>
+          <p class="eyebrow">05 / Практическая ценность</p>
+          <h2>Зачем это нужно</h2>
+        </div>
+        <p>Понятный подход к наблюдению за поведением, оценке изменений и сохранению артефактов проверки, необходимых для их принятия или отклонения.</p>
+      </div>
+
+      <section class="demo">
+        <p class="eyebrow">Интерактивный обзор · симуляция</p>
+        <h2>Изучите три цикла</h2>
+        <p>Эта модель служит примером: она не выполняет действий и не показывает состояние работающей системы. Полная детерминированная симуляция и инструмент оценки готовности хоста доступны здесь: <a class="external" href="https://rrpauls.github.io/esra-website/index.ru.html#playground" target="_blank" rel="noopener noreferrer">Интерактивный симулятор <span class="nowrap-tail">ESRA&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a> и <a class="external" href="https://rrpauls.github.io/esra-website/assessment.ru.html" target="_blank" rel="noopener noreferrer">Навигатор <span class="nowrap-tail">интеграции&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>.</p>
+        <div class="demo-buttons">
+          <button type="button" aria-pressed="false" data-result="Тактический Joker: ограниченное вмешательство во время работы, включаемое по выбору; исполнитель сохраняет управление выполнением.">Тактический</button>
+          <button type="button" aria-pressed="false" data-result="Наблюдение во время задачи: сбор свидетельств по умолчанию без вмешательства в действия исполнителя.">Наблюдение</button>
+          <button type="button" aria-pressed="false" data-result="Стратегический цикл: изменения между сессиями требуют отдельной оценки и допуска к применению.">Стратегический</button>
+        </div>
+        <p class="demo-result" aria-live="polite">Выберите вариант, чтобы продолжить.</p>
+      </section>
+
+      <div class="next">
+        <div>
+          <p class="eyebrow">Смотреть дальше</p>
+          <a href="case-study.ru.html?case=chat-cms">Далее: Chat <span class="nowrap-tail">CMS&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a>
+        </div>
+        <a class="button" href="index.ru.html#contact">Обсудить похожий <span class="nowrap-tail">проект&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a>
+      </div>
+    </article>
+
+    <article class="case" data-case="chat-cms" hidden>
+      <div class="case-hero">
+        <p class="eyebrow">Кейс / 02 · Навык агента с открытым кодом</p>
+        <h1>Chat CMS</h1>
+        <p class="case-sub">Контролируемое редактирование Git-сайтов через диалог.</p>
+        <a class="external" href="https://github.com/rrpauls/chat-cms" target="_blank" rel="noopener noreferrer">Открыть код на <span class="nowrap-tail">GitHub&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>
+      </div>
+
+      <div class="story">
+        <div>
+          <p class="eyebrow">01 / Проблема</p>
+          <h2>Задача</h2>
+        </div>
+        <p>Владелец сайта хочет менять контент, не изучая Git. Неограниченный доступ ИИ к редактированию создаёт риск, а переход на обычную CMS может быть излишним.</p>
+      </div>
+
+      <div class="story">
+        <div>
+          <p class="eyebrow">02 / Решение</p>
+          <h2>Как устроено решение</h2>
+        </div>
+        <p>В отличие от обычного агента, которому можно поручить изменить любой файл репозитория, Chat CMS сопоставляет запрос с декларативным профилем сайта: классами контента, семантическими ключами, разрешёнными путями и языками. Изменения требуют авторизации и проходят через ветку и проверку PR в Git; дополнительных гарантий среды выполнения здесь не предполагается.</p>
+      </div>
+
+      <div class="architecture">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">03 / Архитектура</p>
+            <h2>Как всё связано</h2>
+          </div>
+          <p>Упрощённая схема системы, которая показывает её границы.</p>
+        </div>
+        <div class="flow">
+          <div><span>01</span><strong>Авторизация</strong></div>
+          <div><span>02</span><strong>Определить контент и язык</strong></div>
+          <div><span>03</span><strong>Проверить профиль сайта</strong></div>
+          <div><span>04</span><strong>Ветка и PR</strong></div>
+          <div><span>05</span><strong>Проверки, развёртывание и подтверждение</strong></div>
+        </div>
+      </div>
+
+      <div class="story">
+        <div>
+          <p class="eyebrow">04 / Подтверждения</p>
+          <h2>Что подтверждает работа</h2>
+        </div>
+        <p>В опубликованном навыке описаны профиль сайта и процесс проверки. Кодовое слово защищает от случайного доступа; разрешения хост-среды и аутентификацию должна обеспечивать интеграция.</p>
+      </div>
+
+      <div class="story">
+        <div>
+          <p class="eyebrow">05 / Практическая ценность</p>
+          <h2>Зачем это нужно</h2>
+        </div>
+        <p>Обычные обновления контента можно выполнять в существующем процессе Git, не перенося сайт в отдельную CMS.</p>
+      </div>
+
+      <section class="demo">
+        <p class="eyebrow">Интерактивный обзор · симуляция</p>
+        <h2>Изучите границы доступа</h2>
+        <p>Эта модель служит примером: она не выполняет действий и не показывает состояние работающей системы.</p>
+        <div class="demo-buttons">
+          <button type="button" aria-pressed="false" data-result="Разрешённый сценарий (симуляция): запрос «Обновить подзаголовок главного экрана (en)» → авторизация → профиль сайта сопоставляет ключ с разрешённым путём content/en/home.json → создаются ветка и PR для проверок и рассмотрения.">Разрешённое изменение контента</button>
+          <button type="button" aria-pressed="false" data-result="Защищённый сценарий (симуляция): запрос «Изменить процесс развёртывания» → авторизация → .github/workflows/pages.yml находится вне разрешённых путей → запрос блокируется до создания ветки; требуется PR разработчика.">Изменение защищённого процесса</button>
+        </div>
+        <p class="demo-result" aria-live="polite">Выберите вариант, чтобы продолжить.</p>
+      </section>
+
+      <div class="next">
+        <div>
+          <p class="eyebrow">Смотреть дальше</p>
+          <a href="case-study.ru.html?case=productshot">Далее: ProductShot <span class="nowrap-tail">AI&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a>
+        </div>
+        <a class="button" href="index.ru.html#contact">Обсудить похожий <span class="nowrap-tail">проект&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a>
+      </div>
+    </article>
+
+    <article class="case" data-case="productshot" hidden>
+      <div class="case-hero">
+        <p class="eyebrow">Кейс / 03 · Развёрнутое приложение</p>
+        <h1>ProductShot AI</h1>
+        <p class="case-sub">Предметная фотография с помощью ИИ.</p>
+        <a class="external" href="https://productshot-ai.fly.dev" target="_blank" rel="noopener noreferrer">Открыть <span class="nowrap-tail">приложение&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>
+      </div>
+
+      <div class="story">
+        <div>
+          <p class="eyebrow">01 / Проблема</p>
+          <h2>Задача</h2>
+        </div>
+        <p>Продавцам в интернете нужны единообразные изображения для каталогов и рекламы, но работу с промптами и повторное редактирование сложно стандартизировать.</p>
+      </div>
+
+      <div class="story">
+        <div>
+          <p class="eyebrow">02 / Решение</p>
+          <h2>Как устроено решение</h2>
+        </div>
+        <p>Приложение объединяет веб- и Telegram-интерфейсы, детерминированную сборку промптов, устойчивые задания обработки, поставщиков генерации изображений и учёт монет.</p>
+      </div>
+
+      <div class="architecture">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">03 / Архитектура</p>
+            <h2>Как всё связано</h2>
+          </div>
+          <p>Упрощённая схема системы, которая показывает её границы.</p>
+        </div>
+        <div class="flow">
+          <div><span>01</span><strong>Веб / Telegram</strong></div>
+          <div><span>02</span><strong>Создание задания и резерв монет</strong></div>
+          <div><span>03</span><strong>Устойчивый воркер</strong></div>
+          <div><span>04</span><strong>Процесс выбранного уровня и провайдер</strong></div>
+          <div><span>05</span><strong>Созданные файлы изображений</strong></div>
+        </div>
+        <p class="small">Неустранимая ошибка → идемпотентный возврат. Сохранение исходного вида товара — цель промпта, а не гарантия.</p>
+      </div>
+
+      <div class="story">
+        <div>
+          <p class="eyebrow">04 / Подтверждения</p>
+          <h2>Что подтверждает работа</h2>
+        </div>
+        <p>Реализация включает генерацию за один проход и процесс с выделением объекта и последующим созданием вариантов. Создание задания и резервирование монет атомарны; неустранимая ошибка запускает идемпотентный возврат.</p>
+      </div>
+
+      <div class="story">
+        <div>
+          <p class="eyebrow">05 / Практическая ценность</p>
+          <h2>Зачем это нужно</h2>
+        </div>
+        <p>Структурированный процесс помогает создавать изображения товаров, не собирая промпты и не управляя отдельными вызовами моделей вручную.</p>
+      </div>
+
+      <section class="demo">
+        <p class="eyebrow">Интерактивный обзор · симуляция</p>
+        <h2>Изучите процесс</h2>
+        <p>Эта модель служит примером: она не выполняет действий и не показывает состояние работающей системы.</p>
+        <div class="demo-buttons">
+          <button type="button" aria-pressed="false" data-result="Один проход: в очереди → анализ → сборка промпта → генерация → завершено (неустранимая ошибка → идемпотентный возврат).">Один проход</button>
+          <button type="button" aria-pressed="false" data-result="Выделение и варианты: в очереди → анализ → выделение объекта → генерация вариантов → завершено (неустранимая ошибка → идемпотентный возврат).">Выделение и варианты</button>
+        </div>
+        <p class="demo-result" aria-live="polite">Выберите вариант, чтобы продолжить.</p>
+      </section>
+
+      <div class="next">
+        <div>
+          <p class="eyebrow">Смотреть дальше</p>
+          <a href="case-study.ru.html?case=esra">Далее: ESRA и ESRA <span class="nowrap-tail">Agents&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a>
+        </div>
+        <a class="button" href="index.ru.html#contact">Обсудить похожий <span class="nowrap-tail">проект&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Roberts Pauls · Латвия · Удалённо по всему миру</span>
+    <a href="https://github.com/rrpauls" target="_blank" rel="noopener noreferrer"><span class="nowrap-tail">GitHub&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>
+  </footer>
+
+  <script src="assets/editorial.js"></script>
+</body>
+</html>

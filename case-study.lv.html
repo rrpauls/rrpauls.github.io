@@ -1,1 +1,307 @@
-<!doctype html><html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inženiertehniskie projekti — Robert Pauls</title><meta name="description" content="Inženiertehniskie projekti: Chat CMS, ProductShot AI, ESRA arhitektūra un ESRA Agents."><link rel="canonical" href="https://rrpauls.github.io/case-study.lv.html"><link rel="alternate" hreflang="en" href="https://rrpauls.github.io/case-study.html"><link rel="alternate" hreflang="ru" href="https://rrpauls.github.io/case-study.ru.html"><link rel="alternate" hreflang="lv" href="https://rrpauls.github.io/case-study.lv.html"><link rel="alternate" hreflang="x-default" href="https://rrpauls.github.io/case-study.html"><meta property="og:type" content="website"><meta property="og:url" content="https://rrpauls.github.io/case-study.lv.html"><meta property="og:title" content="Inženiertehniskie projekti — Robert Pauls"><meta property="og:description" content="Inženiertehniskie projekti: Chat CMS, ProductShot AI, ESRA arhitektūra un ESRA Agents."><meta property="og:image" content="https://rrpauls.github.io/assets/og-v11.png"><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/editorial.css"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet"></head><body><a class="skip" href="#main">Pāriet uz saturu</a><header class="header wrap"><a class="brand" href="index.lv.html">Roberts Pauls <span>Programmatūras inženieris un MI sistēmu arhitekts</span></a><nav aria-label="Galvenā navigācija"><a href="index.lv.html#work">Izvēlētie projekti</a><a href="case-study.lv.html">Projektu apraksti</a><a href="index.lv.html#services">Pakalpojumi</a><a class="nav-contact" href="index.lv.html#contact">Sazināties ↗</a></nav></header><main id="main" class="wrap"><div class="case-nav" aria-label="Projektu apraksti"><span>Projektu apraksti</span><a href="?case=chat-cms" data-nav="chat-cms">Chat CMS</a><a href="?case=productshot" data-nav="productshot">ProductShot AI</a><a href="?case=esra" data-nav="esra">ESRA un Agents</a></div><article class="case" data-case="chat-cms" ><div class="case-hero"><p class="eyebrow">Projekts / 01 · Atvērtā pirmkoda aģenta prasme</p><h1>Chat CMS</h1><p class="case-sub">Kontrolēta Git vietņu rediģēšana sarunā.</p><a class="external" href="https://github.com/rrpauls/chat-cms">Apskatīt atvērto kodu ↗</a></div><div class="story"><div><p class="eyebrow">01 / Problēma</p><h2>Izaicinājums</h2></div><p>Vietnes īpašnieks vēlas mainīt saturu, neapgūstot Git. Neierobežota MI piekļuve rediģēšanai rada risku, bet pāreja uz tradicionālu CMS var būt lieka.</p></div><div class="story"><div><p class="eyebrow">02 / Risinājums</p><h2>Kā veidots risinājums</h2></div><p>Atšķirībā no vispārīga programmēšanas aģenta, kam var lūgt mainīt jebkuru repozitorija failu, Chat CMS sasaista pieprasījumu ar deklaratīvu vietnes profilu, kurā noteiktas satura klases, semantiskās atslēgas, atļautie rakstīšanas ceļi un valodas. Izmaiņām vajadzīga autorizācija; tās notiek Git zarā un tiek pārskatītas PR, nepieņemot papildu izpildvides garantijas.</p></div><div class="architecture"><div class="section-heading"><div><p class="eyebrow">03 / Arhitektūra</p><h2>Kā tas darbojas kopā.</h2></div><p>Vienkāršota sistēmas shēma, kas parāda tās robežas.</p></div><div class="flow"><div><span>01</span><strong>Autorizācija</strong></div><div><span>02</span><strong>Noteikt saturu un valodu</strong></div><div><span>03</span><strong>Pārbaudīt vietnes profilu</strong></div><div><span>04</span><strong>Zars un PR</strong></div><div><span>05</span><strong>Pārbaudes, izvietošana un rezultāta pārbaude</strong></div></div></div><div class="story"><div><p class="eyebrow">04 / Pierādījumi</p><h2>Ko parāda paveiktais</h2></div><p>Publicētajā prasmē ir aprakstīts vietnes profils un pārskatīšanas process. Koda vārds pasargā no nejaušas piekļuves; par platformas atļaujām un autentifikāciju atbild integrācija.</p></div><div class="story"><div><p class="eyebrow">05 / Praktiskā vērtība</p><h2>Kāpēc tas ir svarīgi</h2></div><p>Ikdienas satura atjauninājumus var veikt esošajā Git darbplūsmā, nepārceļot vietni uz atsevišķu CMS.</p></div><section class="demo"><p class="eyebrow">Interaktīvs apskats · simulācija</p><h2>Izpētiet piekļuves robežas.</h2><p>Šis modelis ir ilustratīvs: tas neveic darbības un nerāda sistēmas faktisko stāvokli.</p><div class="demo-buttons"><button type="button" aria-pressed="false" data-result="Atļauts scenārijs (simulācija): pieprasījums «Atjaunināt galvenās sadaļas apakšvirsrakstu (en)» → autorizācija → vietnes profils sasaista atslēgu ar atļauto ceļu content/en/home.json → pārbaudēm un pārskatīšanai izveido zaru un PR.">Atļauta satura rediģēšana</button><button type="button" aria-pressed="false" data-result="Aizsargāts scenārijs (simulācija): pieprasījums «Rediģēt izvietošanas darbplūsmu» → autorizācija → .github/workflows/pages.yml ir ārpus atļautajiem ceļiem → pieprasījums bloķēts pirms zara izveides; vajadzīgs izstrādātāja PR.">Aizsargātas darbplūsmas rediģēšana</button></div><p class="demo-result" aria-live="polite">Izvēlieties variantu, lai turpinātu.</p></section><div class="next"><div><p class="eyebrow">Turpināt apskati</p><a href="case-study.lv.html?case=productshot">Tālāk: ProductShot AI →</a></div><a class="button" href="index.lv.html#contact">Apspriest līdzīgu projektu ↗</a></div></article><article class="case" data-case="productshot" hidden><div class="case-hero"><p class="eyebrow">Projekts / 02 · Izvietota lietotne · realizēts ģenerēšanas process</p><h1>ProductShot AI</h1><p class="case-sub">Produktu attēlu veidošana ar MI.</p><a class="external" href="https://productshot-ai.fly.dev">Atvērt lietotni ↗</a></div><div class="story"><div><p class="eyebrow">01 / Problēma</p><h2>Izaicinājums</h2></div><p>Tiešsaistes tirgotājiem vajadzīgi vienoti attēli katalogiem un reklāmai, taču manuālu uzvedņu veidošanu un atkārtotu rediģēšanu ir grūti standartizēt.</p></div><div class="story"><div><p class="eyebrow">02 / Risinājums</p><h2>Kā veidots risinājums</h2></div><p>Lietotne apvieno tīmekļa un Telegram saskarnes, deterministisku uzvedņu veidošanu, noturīgus apstrādes uzdevumus, attēlu ģenerēšanas pakalpojumu sniedzējus un monētu uzskaiti.</p></div><div class="architecture"><div class="section-heading"><div><p class="eyebrow">03 / Arhitektūra</p><h2>Kā tas darbojas kopā.</h2></div><p>Vienkāršota sistēmas shēma, kas parāda tās robežas.</p></div><div class="flow"><div><span>01</span><strong>Tīmeklis / Telegram</strong></div><div><span>02</span><strong>Uzdevuma izveide un monētu rezervēšana</strong></div><div><span>03</span><strong>Noturīgs uzdevumu apstrādātājs</strong></div><div><span>04</span><strong>Izvēlētā līmeņa process un pakalpojumu sniedzējs</strong></div><div><span>05</span><strong>Izveidotie attēlu faili</strong></div></div><p class="small">Galīga kļūda → idempotenta atmaksa. Attēla saglabāšana ir uzvednes mērķis, nevis garantija.</p></div><div class="story"><div><p class="eyebrow">04 / Pierādījumi</p><h2>Ko parāda paveiktais</h2></div><p>Realizācija ietver ģenerēšanu vienā gājienā un objekta izolēšanu ar turpmāku variantu veidošanu. Uzdevuma izveide un monētu rezervēšana ir atomāra; galīgas kļūdas gadījumā notiek idempotenta atmaksa.</p></div><div class="story"><div><p class="eyebrow">05 / Praktiskā vērtība</p><h2>Kāpēc tas ir svarīgi</h2></div><p>Strukturēta darbplūsma palīdz lietotājiem veidot produktu attēlus, pašiem nesastādot uzvednes un nepārvaldot atsevišķus modeļu izsaukumus.</p></div><section class="demo"><p class="eyebrow">Interaktīvs apskats · simulācija</p><h2>Izpētiet darbplūsmu.</h2><p>Šis modelis ir ilustratīvs: tas neveic darbības un nerāda sistēmas faktisko stāvokli.</p><div class="demo-buttons"><button type="button" aria-pressed="false" data-result="Viens gājiens: rindā → analīze → ģenerēšana → pabeigts. Galīga kļūda → idempotenta atmaksa.">Viens gājiens</button><button type="button" aria-pressed="false" data-result="Objekta izolēšana → varianti: rindā → analīze → ģenerēšana → pabeigts. Galīga kļūda → idempotenta atmaksa.">Objekta izolēšana un varianti</button></div><p class="demo-result" aria-live="polite">Izvēlieties variantu, lai turpinātu.</p></section><div class="next"><div><p class="eyebrow">Turpināt apskati</p><a href="case-study.lv.html?case=esra">Tālāk: ESRA un ESRA Agents →</a></div><a class="button" href="index.lv.html#contact">Apspriest līdzīgu projektu ↗</a></div></article><article class="case" data-case="esra" hidden><div class="case-hero"><p class="eyebrow">Projekts / 03 · Publicēta specifikācija · atvērtā pirmkoda realizācija</p><h1>ESRA un ESRA Agents</h1><p class="case-sub">No pilnveides specifikācijas līdz pārnesamiem aģentu rīkiem.</p><div class="case-sources"><a class="external" href="https://rrpauls.github.io/esra-website/">ESRA vietne ↗</a><a class="external" href="https://rrpauls.github.io/esra-website/#playground">Interaktīvā vide ↗</a><a class="external" href="https://rrpauls.github.io/esra-website/assessment.html">Integrācijas navigators ↗</a><a class="external" href="https://github.com/rrpauls/esra">ESRA specifikācija ↗</a><a class="external" href="https://github.com/rrpauls/esra-agents">ESRA Agents repozitorijs ↗</a></div></div><div class="story"><div><p class="eyebrow">01 / Problēma</p><h2>Izaicinājums</h2></div><p>Šķietamu aģenta uzlabojumu var būt grūti atšķirt no nepārbaudītām izmaiņām, bet platformai piesaistīti rīki apgrūtina atkārtotu izmantošanu un pārbaudi.</p></div><div class="story"><div><p class="eyebrow">02 / Risinājums</p><h2>Kā veidots risinājums</h2></div><p>ESRA 1.2 nosaka pilnveides protokolu un datu kontraktus. ESRA Agents nodrošina pārnesamu kodolu un platformu adapterus ar atsevišķiem taktiskās iejaukšanās, novērošanas un stratēģijas cikliem.</p></div><div class="architecture"><div class="section-heading"><div><p class="eyebrow">03 / Arhitektūra</p><h2>Kā tas darbojas kopā.</h2></div><p>Vienkāršota sistēmas shēma, kas parāda tās robežas.</p></div><div class="flow"><div><span>01</span><strong>Novērošana</strong></div><div><span>02</span><strong>Refleksija un priekšlikumi</strong></div><div><span>03</span><strong>Atbilstība vērtībām</strong></div><div><span>04</span><strong>Ierobežots eksperiments</strong></div><div><span>05</span><strong>Integrācija un mācīšanās</strong></div><div><span>06</span><strong>Metaaudits</strong></div></div><p class="small">Vienkāršota ESRA 1.2 cikla shēma: padziļināta analīze nav obligāta, atbilstību vērtībām izvērtē pirms eksperimenta.</p></div><div class="story"><div><p class="eyebrow">04 / Pierādījumi</p><h2>Ko parāda paveiktais</h2></div><p>Specifikācija nosaka prasības; to ievērošana ir atkarīga no realizācijas un platformas. Taktiskā iejaukšanās ir izvēles iespēja un ierobežota, novērošana uzdevuma laikā nevada aģenta darbu, bet stratēģiskām izmaiņām nepieciešama atsevišķa izvērtēšana un apstiprināšana.</p></div><div class="story"><div><p class="eyebrow">05 / Praktiskā vērtība</p><h2>Kāpēc tas ir svarīgi</h2></div><p>Skaidra pieeja darbības novērošanai, izmaiņu izvērtēšanai un pierādījumu fiksēšanai, lai tās pieņemtu vai noraidītu.</p></div><section class="demo"><p class="eyebrow">Interaktīvs apskats · simulācija</p><h2>Izpētiet trīs ciklus.</h2><p>Šis modelis ir ilustratīvs: tas neveic darbības un nerāda sistēmas faktisko stāvokli. Pilna deterministiskā simulācija un platformas gatavības novērtējums pieejami šeit: <a class="external" href="https://rrpauls.github.io/esra-website/#playground">ESRA interaktīvā vide ↗</a> un <a class="external" href="https://rrpauls.github.io/esra-website/assessment.html">Integrācijas navigators ↗</a>.</p><div class="demo-buttons"><button type="button" aria-pressed="false" data-result="Taktiskais Joker: izvēles, ierobežota iejaukšanās darba gaitā; izpildītājs saglabā kontroli pār izpildi.">Taktiskais</button><button type="button" aria-pressed="false" data-result="Novērošana uzdevuma laikā: pierādījumu vākšana pēc noklusējuma, nevirzot izpildītāju.">Novērošana</button><button type="button" aria-pressed="false" data-result="Stratēģiskais cikls: izmaiņām starp sesijām nepieciešama atsevišķa izvērtēšana un apstiprināšana.">Stratēģiskais</button></div><p class="demo-result" aria-live="polite">Izvēlieties variantu, lai turpinātu.</p></section><div class="next"><div><p class="eyebrow">Turpināt apskati</p><a href="case-study.lv.html?case=chat-cms">Tālāk: Chat CMS →</a></div><a class="button" href="index.lv.html#contact">Apspriest līdzīgu projektu ↗</a></div></article></main><footer class="wrap footer"><span>Roberts Pauls · Latvija · Attālināti visā pasaulē</span><a href="https://github.com/rrpauls">GitHub ↗</a></footer><script src="assets/editorial.js"></script><script src="assets/language.js"></script></body></html>
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESRA un ESRA Agents — Projekta apraksts — Roberts Pauls</title>
+  <meta name="description" content="Inženiertehniskie projektu apraksti: ESRA un ESRA Agents, Chat CMS un ProductShot AI.">
+  <meta name="theme-color" content="#f8f5ed">
+  <link rel="canonical" href="https://rrpauls.github.io/case-study.lv.html">
+  <link rel="alternate" hreflang="en" href="https://rrpauls.github.io/case-study.html">
+  <link rel="alternate" hreflang="ru" href="https://rrpauls.github.io/case-study.ru.html">
+  <link rel="alternate" hreflang="lv" href="https://rrpauls.github.io/case-study.lv.html">
+  <link rel="alternate" hreflang="x-default" href="https://rrpauls.github.io/case-study.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rrpauls.github.io/case-study.lv.html">
+  <meta property="og:title" content="Inženiertehniskie projektu apraksti — Roberts Pauls">
+  <meta property="og:description" content="Inženiertehniskie projektu apraksti: ESRA un ESRA Agents, Chat CMS un ProductShot AI.">
+  <meta property="og:image" content="https://rrpauls.github.io/assets/og-v11.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Inženiertehniskie projektu apraksti — Roberts Pauls">
+  <meta name="twitter:description" content="Inženiertehniskie projektu apraksti: ESRA un ESRA Agents, Chat CMS un ProductShot AI.">
+  <meta name="twitter:image" content="https://rrpauls.github.io/assets/og-v11.png">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/editorial.css">
+</head>
+<body>
+  <a class="skip" href="#main">Pāriet uz saturu</a>
+  <header class="header wrap">
+    <a class="brand" href="index.lv.html">Roberts Pauls <span>Programmatūras inženieris un MI sistēmu arhitekts</span></a>
+    <div class="header-nav">
+      <nav class="main-nav" aria-label="Galvenā">
+        <a href="index.lv.html#work">Izvēlētie projekti</a>
+        <a href="case-study.lv.html" aria-current="page">Projektu apraksti</a>
+        <a href="index.lv.html#services">Pakalpojumi</a>
+        <a class="nav-contact" href="index.lv.html#contact"><span class="nowrap-tail">Sazināties&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a>
+      </nav>
+      <nav class="language-switcher" aria-label="Valoda">
+        <a href="case-study.html" hreflang="en" lang="en">EN</a>
+        <a href="case-study.ru.html" hreflang="ru" lang="ru">RU</a>
+        <a href="case-study.lv.html" hreflang="lv" lang="lv" aria-current="page">LV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="case-nav" aria-label="Projektu apraksti">
+      <span>Projektu apraksti</span>
+      <a href="?case=esra" data-nav="esra">ESRA un ESRA Agents</a>
+      <a href="?case=chat-cms" data-nav="chat-cms">Chat CMS</a>
+      <a href="?case=productshot" data-nav="productshot">ProductShot AI</a>
+    </div>
+
+    <article class="case" data-case="esra">
+      <div class="case-hero">
+        <p class="eyebrow">Projekts / 01 · Atvērtā specifikācija · Atvērtā pirmkoda realizācija (pirmslaidiens)</p>
+        <h1>ESRA un ESRA Agents</h1>
+        <p class="case-sub">No pilnveides specifikācijas līdz pārnesamiem aģentu rīkiem.</p>
+        <div class="case-sources">
+          <a class="external" href="https://rrpauls.github.io/esra-website/index.lv.html" target="_blank" rel="noopener noreferrer">ESRA <span class="nowrap-tail">vietne&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>
+          <a class="external" href="https://rrpauls.github.io/esra-website/index.lv.html#playground" target="_blank" rel="noopener noreferrer">Interaktīvs <span class="nowrap-tail">simulators&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>
+          <a class="external" href="https://rrpauls.github.io/esra-website/assessment.lv.html" target="_blank" rel="noopener noreferrer">Integrācijas <span class="nowrap-tail">navigators&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>
+          <a class="external" href="https://github.com/rrpauls/esra" target="_blank" rel="noopener noreferrer">ESRA <span class="nowrap-tail">specifikācija&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>
+          <a class="external" href="https://github.com/rrpauls/esra-agents" target="_blank" rel="noopener noreferrer">ESRA Agents <span class="nowrap-tail">repozitorijs&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>
+        </div>
+      </div>
+
+      <div class="story">
+        <div>
+          <p class="eyebrow">01 / Problēma</p>
+          <h2>Izaicinājums</h2>
+        </div>
+        <p>Šķietamu aģenta uzlabojumu var būt grūti atšķirt no nepārbaudītām izmaiņām, bet konkrētai darbvidei piesaistīti rīki apgrūtina atkārtotu izmantošanu un pārbaudi.</p>
+      </div>
+
+      <div class="story" id="implementation">
+        <div>
+          <p class="eyebrow">02 / Risinājums</p>
+          <h2>Kā veidots risinājums</h2>
+        </div>
+        <p>ESRA 1.2 nosaka pilnveides protokolu un datu kontraktus. ESRA Agents nodrošina pārnesamu kodolu un vides adapterus ar atsevišķiem taktiskās iejaukšanās, novērošanas un stratēģijas cikliem.</p>
+      </div>
+
+      <div class="architecture">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">03 / Arhitektūra</p>
+            <h2>Kā tas darbojas kopā</h2>
+          </div>
+          <p>Kanoniskais astoņu posmu ESRA 1.2 cikls, kas savieno novērošanu, saskaņošanu, ierobežotu eksperimentu, novērtēšanu un mācīšanos.</p>
+        </div>
+        <div class="flow flow-8">
+          <div><span>01</span><strong>Novērošana</strong></div>
+          <div><span>02</span><strong>Palaišana</strong></div>
+          <div><span>03</span><strong>Priekšlikums</strong></div>
+          <div><span>04</span><strong>Saskaņošana</strong></div>
+          <div><span>05</span><strong>Eksperiments</strong></div>
+          <div><span>06</span><strong>Novērtēšana</strong></div>
+          <div><span>07</span><strong>Ieviešana</strong></div>
+          <div><span>08</span><strong>Mācīšanās</strong></div>
+        </div>
+        <p class="small">Kanoniskais ESRA 1.2 astoņu posmu cikls: ikdienas uzdevumi var iziet palaišanas posmā, saskaņošana notiek pirms eksperimenta, un ieviešanai nepieciešama skaidra atļauja.</p>
+      </div>
+
+      <div class="story">
+        <div>
+          <p class="eyebrow">04 / Pierādījumi</p>
+          <h2>Ko parāda paveiktais</h2>
+        </div>
+        <p>Specifikācija nosaka prasības; to ievērošana ir atkarīga no realizācijas un darbvidēm. Taktiskā iejaukšanās ir izvēles iespēja un ierobežota, novērošana uzdevuma laikā nevada aģenta darbu, bet stratēģiskām izmaiņām nepieciešama atsevišķa novērtēšana un apstiprināšana.</p>
+      </div>
+
+      <div class="story">
+        <div>
+          <p class="eyebrow">05 / Praktiskā vērtība</p>
+          <h2>Kāpēc tas ir svarīgi</h2>
+        </div>
+        <p>Skaidra pieeja darbības novērošanai, izmaiņu novērtēšanai un pārbaudes ierakstu fiksēšanai, lai izmaiņas pieņemtu vai noraidītu.</p>
+      </div>
+
+      <section class="demo">
+        <p class="eyebrow">Interaktīvs apskats · simulācija</p>
+        <h2>Izpētiet trīs ciklus</h2>
+        <p>Šis modelis ir ilustratīvs: tas neveic darbības un nerāda sistēmas faktisko stāvokli. Pilna deterministiskā simulācija un darbvidēm paredzētais gatavības plānotājs pieejami šeit: <a class="external" href="https://rrpauls.github.io/esra-website/index.lv.html#playground" target="_blank" rel="noopener noreferrer">ESRA interaktīvs <span class="nowrap-tail">simulators&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a> un <a class="external" href="https://rrpauls.github.io/esra-website/assessment.lv.html" target="_blank" rel="noopener noreferrer">Integrācijas <span class="nowrap-tail">navigators&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>.</p>
+        <div class="demo-buttons">
+          <button type="button" aria-pressed="false" data-result="Taktiskais Joker: izvēles, ierobežota iejaukšanās darba gaitā; izpildītājs saglabā kontroli pār izpildi.">Taktiskais</button>
+          <button type="button" aria-pressed="false" data-result="Novērošana uzdevuma laikā: pierādījumu vākšana pēc noklusējuma, nevirzot izpildītāju.">Novērošana</button>
+          <button type="button" aria-pressed="false" data-result="Stratēģiskais cikls: izmaiņām starp sesijām nepieciešama atsevišķa novērtēšana un apstiprināšana.">Stratēģiskais</button>
+        </div>
+        <p class="demo-result" aria-live="polite">Izvēlieties variantu, lai turpinātu.</p>
+      </section>
+
+      <div class="next">
+        <div>
+          <p class="eyebrow">Turpināt apskati</p>
+          <a href="case-study.lv.html?case=chat-cms">Tālāk: Chat <span class="nowrap-tail">CMS&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a>
+        </div>
+        <a class="button" href="index.lv.html#contact">Apspriest līdzīgu <span class="nowrap-tail">projektu&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a>
+      </div>
+    </article>
+
+    <article class="case" data-case="chat-cms" hidden>
+      <div class="case-hero">
+        <p class="eyebrow">Projekts / 02 · Atvērtā pirmkoda aģenta prasme</p>
+        <h1>Chat CMS</h1>
+        <p class="case-sub">Kontrolēta Git vietņu rediģēšana sarunā.</p>
+        <a class="external" href="https://github.com/rrpauls/chat-cms" target="_blank" rel="noopener noreferrer">Atvērt kodu <span class="nowrap-tail">GitHub&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>
+      </div>
+
+      <div class="story">
+        <div>
+          <p class="eyebrow">01 / Problēma</p>
+          <h2>Izaicinājums</h2>
+        </div>
+        <p>Vietnes īpašnieks vēlas mainīt saturu, neapgūstot Git. Neierobežota MI piekļuve rediģēšanai rada risku, bet pāreja uz tradicionālu CMS var būt lieka.</p>
+      </div>
+
+      <div class="story">
+        <div>
+          <p class="eyebrow">02 / Risinājums</p>
+          <h2>Kā veidots risinājums</h2>
+        </div>
+        <p>Atšķirībā no vispārīga programmēšanas aģenta, kam var lūgt mainīt jebkuru repozitorija failu, Chat CMS sasaista pieprasījumu ar deklaratīvu vietnes profilu, kurā noteiktas satura klases, semantiskās atslēgas, atļautie rakstīšanas ceļi un valodas. Izmaiņām vajadzīga autorizācija; tās notiek Git zarā un tiek pārskatītas PR, nepieņemot papildu izpildvides garantijas.</p>
+      </div>
+
+      <div class="architecture">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">03 / Arhitektūra</p>
+            <h2>Kā tas darbojas kopā</h2>
+          </div>
+          <p>Vienkāršota sistēmas shēma, kas parāda tās robežas.</p>
+        </div>
+        <div class="flow">
+          <div><span>01</span><strong>Autorizācija</strong></div>
+          <div><span>02</span><strong>Noteikt saturu un valodu</strong></div>
+          <div><span>03</span><strong>Pārbaudīt vietnes profilu</strong></div>
+          <div><span>04</span><strong>Zars un PR</strong></div>
+          <div><span>05</span><strong>Pārbaudes, izvietošana un rezultāta pārbaude</strong></div>
+        </div>
+      </div>
+
+      <div class="story">
+        <div>
+          <p class="eyebrow">04 / Pierādījumi</p>
+          <h2>Ko parāda paveiktais</h2>
+        </div>
+        <p>Publicētajā prasmē ir aprakstīts vietnes profils un pārskatīšanas process. Koda vārds pasargā no nejaušas piekļuves; par darbvidē noteiktajām atļaujām un autentifikāciju atbild integrācija.</p>
+      </div>
+
+      <div class="story">
+        <div>
+          <p class="eyebrow">05 / Praktiskā vērtība</p>
+          <h2>Kāpēc tas ir svarīgi</h2>
+        </div>
+        <p>Ikdienas satura atjauninājumus var veikt esošajā Git darbplūsmā, nepārceļot vietni uz atsevišķu CMS.</p>
+      </div>
+
+      <section class="demo">
+        <p class="eyebrow">Interaktīvs apskats · simulācija</p>
+        <h2>Izpētiet piekļuves robežas</h2>
+        <p>Šis modelis ir ilustratīvs: tas neveic darbības un nerāda sistēmas faktisko stāvokli.</p>
+        <div class="demo-buttons">
+          <button type="button" aria-pressed="false" data-result="Atļauts scenārijs (simulācija): pieprasījums «Atjaunināt galvenās sadaļas apakšvirsrakstu (en)» → autorizācija → vietnes profils sasaista atslēgu ar atļauto ceļu content/en/home.json → pārbaudēm un pārskatīšanai izveido zaru un PR.">Atļauta satura rediģēšana</button>
+          <button type="button" aria-pressed="false" data-result="Aizsargāts scenārijs (simulācija): pieprasījums «Rediģēt izvietošanas darbplūsmu» → autorizācija → .github/workflows/pages.yml ir ārpus atļautajiem ceļiem → pieprasījums bloķēts pirms zara izveides; vajadzīgs izstrādātāja PR.">Aizsargātas darbplūsmas rediģēšana</button>
+        </div>
+        <p class="demo-result" aria-live="polite">Izvēlieties variantu, lai turpinātu.</p>
+      </section>
+
+      <div class="next">
+        <div>
+          <p class="eyebrow">Turpināt apskati</p>
+          <a href="case-study.lv.html?case=productshot">Tālāk: ProductShot <span class="nowrap-tail">AI&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a>
+        </div>
+        <a class="button" href="index.lv.html#contact">Apspriest līdzīgu <span class="nowrap-tail">projektu&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a>
+      </div>
+    </article>
+
+    <article class="case" data-case="productshot" hidden>
+      <div class="case-hero">
+        <p class="eyebrow">Projekts / 03 · Izvietota lietotne</p>
+        <h1>ProductShot AI</h1>
+        <p class="case-sub">Produktu attēlu veidošana ar MI.</p>
+        <a class="external" href="https://productshot-ai.fly.dev" target="_blank" rel="noopener noreferrer">Atvērt <span class="nowrap-tail">lietotni&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>
+      </div>
+
+      <div class="story">
+        <div>
+          <p class="eyebrow">01 / Problēma</p>
+          <h2>Izaicinājums</h2>
+        </div>
+        <p>Tiešsaistes tirgotājiem vajadzīgi vienoti attēli katalogiem un reklāmai, taču manuālu uzvedņu veidošanu un atkārtotu rediģēšanu ir grūti standartizēt.</p>
+      </div>
+
+      <div class="story">
+        <div>
+          <p class="eyebrow">02 / Risinājums</p>
+          <h2>Kā veidots risinājums</h2>
+        </div>
+        <p>Lietotne apvieno tīmekļa un Telegram saskarnes, deterministisku uzvedņu veidošanu, noturīgus apstrādes uzdevumus, attēlu ģenerēšanas pakalpojumu sniedzējus un monētu uzskaiti.</p>
+      </div>
+
+      <div class="architecture">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">03 / Arhitektūra</p>
+            <h2>Kā tas darbojas kopā</h2>
+          </div>
+          <p>Vienkāršota sistēmas shēma, kas parāda tās robežas.</p>
+        </div>
+        <div class="flow">
+          <div><span>01</span><strong>Tīmeklis / Telegram</strong></div>
+          <div><span>02</span><strong>Uzdevuma izveide un monētu rezervēšana</strong></div>
+          <div><span>03</span><strong>Noturīgs uzdevumu apstrādātājs</strong></div>
+          <div><span>04</span><strong>Izvēlētā līmeņa process un pakalpojumu sniedzējs</strong></div>
+          <div><span>05</span><strong>Izveidotie attēlu faili</strong></div>
+        </div>
+        <p class="small">Neatgriezeniska kļūda → idempotenta atmaksa. Produkta izskata saglabāšana ir uzvednes mērķis, nevis garantija.</p>
+      </div>
+
+      <div class="story">
+        <div>
+          <p class="eyebrow">04 / Pierādījumi</p>
+          <h2>Ko parāda paveiktais</h2>
+        </div>
+        <p>Realizācija ietver ģenerēšanu vienā gājienā un objekta izolēšanu ar turpmāku variantu veidošanu. Uzdevuma izveide un monētu rezervēšana ir atomāra; neatgriezeniskas kļūdas gadījumā notiek idempotenta atmaksa.</p>
+      </div>
+
+      <div class="story">
+        <div>
+          <p class="eyebrow">05 / Praktiskā vērtība</p>
+          <h2>Kāpēc tas ir svarīgi</h2>
+        </div>
+        <p>Strukturēta darbplūsma palīdz lietotājiem veidot produktu attēlus, pašiem nesastādot uzvednes un nepārvaldot atsevišķus modeļu izsaukumus.</p>
+      </div>
+
+      <section class="demo">
+        <p class="eyebrow">Interaktīvs apskats · simulācija</p>
+        <h2>Izpētiet darbplūsmu</h2>
+        <p>Šis modelis ir ilustratīvs: tas neveic darbības un nerāda sistēmas faktisko stāvokli.</p>
+        <div class="demo-buttons">
+          <button type="button" aria-pressed="false" data-result="Viens gājiens: rindā → analīze → uzvednes veidošana → ģenerēšana → pabeigts (neatgriezeniska kļūda → idempotenta atmaksa).">Viens gājiens</button>
+          <button type="button" aria-pressed="false" data-result="Izolēšana un varianti: rindā → analīze → objekta izolēšana → variantu veidošana → pabeigts (neatgriezeniska kļūda → idempotenta atmaksa).">Izolēšana un varianti</button>
+        </div>
+        <p class="demo-result" aria-live="polite">Izvēlieties variantu, lai turpinātu.</p>
+      </section>
+
+      <div class="next">
+        <div>
+          <p class="eyebrow">Turpināt apskati</p>
+          <a href="case-study.lv.html?case=esra">Tālāk: ESRA un ESRA <span class="nowrap-tail">Agents&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a>
+        </div>
+        <a class="button" href="index.lv.html#contact">Apspriest līdzīgu <span class="nowrap-tail">projektu&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Roberts Pauls · Latvija · Attālināti visā pasaulē</span>
+    <a href="https://github.com/rrpauls" target="_blank" rel="noopener noreferrer"><span class="nowrap-tail">GitHub&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>
+  </footer>
+
+  <script src="assets/editorial.js"></script>
+</body>
+</html>
