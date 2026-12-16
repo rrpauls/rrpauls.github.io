@@ -5,13 +5,23 @@
     ? document.documentElement.lang
     : 'en';
 
-  // 1. Preserve ?case=... query parameter across static language-switcher links on case-study pages.
+  // 1. Redirect legacy ESRA case links and preserve ?case=... across language-switcher links.
   const cases = document.querySelectorAll('[data-case]');
   if (cases.length) {
     const params = new URLSearchParams(location.search);
     const q = params.get('case');
-    const valid = ['esra', 'esra-agents', 'chat-cms', 'productshot'];
-    const id = valid.includes(q) ? (q === 'esra-agents' ? 'esra' : q) : 'esra';
+    if (q === 'esra' || q === 'esra-agents') {
+      const esraTargets = {
+        en: 'https://rrpauls.github.io/esra-website/',
+        ru: 'https://rrpauls.github.io/esra-website/index.ru.html',
+        lv: 'https://rrpauls.github.io/esra-website/index.lv.html'
+      };
+      location.replace(esraTargets[lang] || esraTargets.en);
+      return;
+    }
+
+    const valid = ['chat-cms', 'productshot'];
+    const id = valid.includes(q) ? q : 'chat-cms';
 
     cases.forEach(el => {
       el.hidden = el.dataset.case !== id;
@@ -22,17 +32,14 @@
 
     const titles = {
       en: {
-        esra: 'ESRA & ESRA Agents — Case study — Roberts Pauls',
         'chat-cms': 'Chat CMS — Case study — Roberts Pauls',
         productshot: 'ProductShot AI — Case study — Roberts Pauls'
       },
       ru: {
-        esra: 'ESRA и ESRA Agents — Кейс — Roberts Pauls',
         'chat-cms': 'Chat CMS — Кейс — Roberts Pauls',
         productshot: 'ProductShot AI — Кейс — Roberts Pauls'
       },
       lv: {
-        esra: 'ESRA un ESRA Agents — Projekta apraksts — Roberts Pauls',
         'chat-cms': 'Chat CMS — Projekta apraksts — Roberts Pauls',
         productshot: 'ProductShot AI — Projekta apraksts — Roberts Pauls'
       }
@@ -50,19 +57,6 @@
       });
     }
   }
-
-  // 2. Interactive simulation demos on case-study pages.
-  document.querySelectorAll('.demo').forEach(demo => {
-    const buttons = demo.querySelectorAll('button');
-    const result = demo.querySelector('.demo-result');
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        buttons.forEach(other => other.setAttribute('aria-pressed', 'false'));
-        btn.setAttribute('aria-pressed', 'true');
-        if (result) result.textContent = btn.dataset.result || '';
-      });
-    });
-  });
 
   // 3. Localized email brief composer (#brief).
   const form = document.querySelector('#brief');
