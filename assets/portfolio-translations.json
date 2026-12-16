@@ -322,14 +322,16 @@
     "Explore the three loops.": "Изучите три цикла.",
     "This illustrative model does not execute actions or show live system state. For the full deterministic simulation and host-readiness tool, see the": "Эта модель служит примером: она не выполняет действий и не показывает состояние работающей системы. Полная детерминированная симуляция и инструмент оценки готовности платформы доступны здесь:",
     "and": "и",
-    "ESRA Playground ↗": "ESRA Playground ↗",
+    "ESRA Playground ↗": "Интерактивная площадка ESRA ↗",
     "Integration Navigator ↗": "Навигатор интеграции ↗",
     "Tactical": "Тактический",
     "Strategic": "Стратегический",
     "Tactical Joker: opt-in, bounded in-flight intervention; the worker retains execution ownership.": "Тактический Joker: ограниченное вмешательство во время работы, включаемое по желанию; исполнитель сохраняет управление выполнением.",
     "Task-time observation: default evidence collection without steering the worker.": "Наблюдение во время задачи: сбор данных по умолчанию без управления исполнителем.",
     "Strategic: cross-session change requires separate evaluation and promotion gates.": "Стратегический цикл: изменения между сессиями требуют отдельной оценки и допуска к применению.",
-    "Next: Chat CMS →": "Далее: Chat CMS →"
+    "Next: Chat CMS →": "Далее: Chat CMS →",
+    "ESRA & Agents": "ESRA и Agents",
+    "ESRA & ESRA Agents": "ESRA и ESRA Agents"
   },
   "lv": {
     "Robert Pauls — Software Engineer & AI Systems Architect": "Roberts Pauls — programmatūras inženieris un AI sistēmu arhitekts",
@@ -337,7 +339,7 @@
     "Riga, Latvia · International Inquiries": "Rīga, Latvija · Starptautiskai sadarbībai",
     "Engineering Dossier · 14 Dec 2026": "Inženiertehniskā dokumentācija · 2026. gada 14. decembris",
     "Independent Practice": "Neatkarīga prakse",
-    "Software Engineer & AI Systems Architect": "Programmatūras inženieris un AI sistēmu arhitekts",
+    "Software Engineer & AI Systems Architect": "Programmatūras inženieris un MI sistēmu arhitekts",
     "Robert Pauls": "Roberts Pauls",
     "Independent Engineering": "Neatkarīga inženierija",
     "Architecture & Product Builds": "Arhitektūra un produktu izstrāde",
@@ -346,7 +348,7 @@
     "Capabilities": "Iespējas",
     "Project Brief": "Projekta īss apraksts",
     "Start a conversation →": "Sāciet sarunu →",
-    "AI systems, engineered for real work.": "AI sistēmas, kas izstrādātas reālam darbam.",
+    "AI systems, engineered for real work.": "MI sistēmas, kas izstrādātas reālam darbam.",
     "Integrating language models, deterministic software, operational workflows, and human oversight.": "Apvienoju valodu modeļus, deterministisku programmatūru, darba procesus un cilvēka uzraudzību.",
     "My work focuses on observable agent architectures, bounded write permissions, and full-stack AI engineering.": "Izstrādāju novērojamas aģentu arhitektūras un pilna cikla MI risinājumus ar ierobežotām rakstīšanas tiesībām.",
     "Start a conversation": "Sāciet sarunu",
@@ -654,13 +656,15 @@
     "Explore the three loops.": "Izpētiet trīs ciklus.",
     "This illustrative model does not execute actions or show live system state. For the full deterministic simulation and host-readiness tool, see the": "Šis modelis ir ilustratīvs: tas neveic darbības un nerāda sistēmas faktisko stāvokli. Pilna deterministiskā simulācija un platformas gatavības novērtējums pieejami šeit:",
     "and": "un",
-    "ESRA Playground ↗": "ESRA Playground ↗",
+    "ESRA Playground ↗": "ESRA interaktīvā vide ↗",
     "Integration Navigator ↗": "Integrācijas navigators ↗",
     "Tactical": "Taktiskais",
     "Strategic": "Stratēģiskais",
     "Tactical Joker: opt-in, bounded in-flight intervention; the worker retains execution ownership.": "Taktiskais Joker: izvēles, ierobežota iejaukšanās darba gaitā; izpildītājs saglabā kontroli pār izpildi.",
     "Task-time observation: default evidence collection without steering the worker.": "Novērošana uzdevuma laikā: pierādījumu vākšana pēc noklusējuma, nevirzot izpildītāju.",
     "Strategic: cross-session change requires separate evaluation and promotion gates.": "Stratēģiskais cikls: izmaiņām starp sesijām nepieciešama atsevišķa izvērtēšana un apstiprināšana.",
-    "Next: Chat CMS →": "Tālāk: Chat CMS →"
+    "Next: Chat CMS →": "Tālāk: Chat CMS →",
+    "ESRA & Agents": "ESRA un Agents",
+    "ESRA & ESRA Agents": "ESRA un ESRA Agents"
   }
 }

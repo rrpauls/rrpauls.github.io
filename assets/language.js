@@ -1,12 +1,16 @@
 (() => {
   const supported = ['en', 'ru', 'lv'];
-  let saved; try { saved = localStorage.getItem('portfolio-language'); } catch (_) {}
-  const preferred = (navigator.languages?.length ? navigator.languages : [navigator.language || 'en']).map(v => v.toLowerCase().split('-')[0]).find(v => supported.includes(v));
-  let language = supported.includes(saved) ? saved : (preferred || 'en');
+  const pageLang = supported.includes(document.documentElement.lang) ? document.documentElement.lang : 'en';
+  let language = pageLang;
   let dictionaries = {};
   const originals = new WeakMap();
   const attributeOriginals = new WeakMap();
   const normalize = s => s.trim().replace(/\s+/g, ' ');
+  const pageFor = code => {
+    const path = location.pathname.endsWith('/') ? location.pathname + 'index.html' : location.pathname;
+    const base = path.replace(/\.(ru|lv)(?=\.html$)/, '');
+    return base.replace(/\.html$/, code === 'en' ? '.html' : `.${code}.html`) + location.search + location.hash;
+  };
   const sourceFor = value => {
     const normalized = normalize(value);
     for (const dictionary of Object.values(dictionaries)) {
@@ -22,15 +26,21 @@
     const button = document.createElement('button');
     button.type = 'button'; button.textContent = code.toUpperCase();
     button.setAttribute('aria-label', {en:'English', ru:'Русский', lv:'Latviešu'}[code]);
+    button.setAttribute('aria-pressed', String(code === language));
     button.addEventListener('click', () => {
-      language = code;
+      if (code === pageLang) return;
       try { localStorage.setItem('portfolio-language', code); } catch (_) {}
-      translate();
+      location.href = pageFor(code);
     });
     group.append(button);
   });
   document.querySelector('header').append(group);
   function translate() {
+    if (language === 'en') {
+      document.documentElement.lang = 'en';
+      [...group.children].forEach((button, i) => button.setAttribute('aria-pressed', String(supported[i] === 'en')));
+      return;
+    }
     const dict = dictionaries[language] || {};
     const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
     let node;
@@ -59,6 +69,6 @@
     document.documentElement.lang = language;
     [...group.children].forEach((button, i) => button.setAttribute('aria-pressed', String(supported[i] === language)));
   }
-  fetch('assets/portfolio-translations.json').then(r => { if (!r.ok) throw Error('translations unavailable'); return r.json(); }).then(data => { dictionaries = data; translate(); }).catch(() => { language = 'en'; translate(); });
+  fetch('assets/portfolio-translations.json').then(r => { if (!r.ok) throw Error('translations unavailable'); return r.json(); }).then(data => { dictionaries = data; translate(); }).catch(() => { translate(); });
   new MutationObserver(records => { if (records.some(r => r.type === 'childList')) translate(); }).observe(document.body, {subtree:true, childList:true});
 })();
