@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ESRA &amp; ESRA Agents — Case study — Roberts Pauls</title>
-  <meta name="description" content="Engineering case studies: ESRA &amp; ESRA Agents, Chat CMS, and ProductShot AI.">
+  <title>Chat CMS — Case study — Roberts Pauls</title>
+  <meta name="description" content="Engineering case studies: Chat CMS and ProductShot AI.">
   <meta name="theme-color" content="#f8f5ed">
   <link rel="canonical" href="https://rrpauls.github.io/case-study.html">
   <link rel="alternate" hreflang="en" href="https://rrpauls.github.io/case-study.html">
@@ -14,11 +14,11 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rrpauls.github.io/case-study.html">
   <meta property="og:title" content="Engineering case studies — Roberts Pauls">
-  <meta property="og:description" content="Engineering case studies: ESRA &amp; ESRA Agents, Chat CMS, and ProductShot AI.">
+  <meta property="og:description" content="Engineering case studies: Chat CMS and ProductShot AI.">
   <meta property="og:image" content="https://rrpauls.github.io/assets/og-v11.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Engineering case studies — Roberts Pauls">
-  <meta name="twitter:description" content="Engineering case studies: ESRA &amp; ESRA Agents, Chat CMS, and ProductShot AI.">
+  <meta name="twitter:description" content="Engineering case studies: Chat CMS and ProductShot AI.">
   <meta name="twitter:image" content="https://rrpauls.github.io/assets/og-v11.png">
   <link rel="icon" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,102 +48,14 @@
   <main id="main" class="wrap">
     <div class="case-nav" aria-label="Case studies">
       <span>Case studies</span>
-      <a href="?case=esra" data-nav="esra">ESRA &amp; ESRA Agents</a>
       <a href="?case=chat-cms" data-nav="chat-cms">Chat CMS</a>
       <a href="?case=productshot" data-nav="productshot">ProductShot AI</a>
+      <a href="https://rrpauls.github.io/esra-website/">ESRA &amp; ESRA <span class="nowrap-tail">Agents&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a>
     </div>
 
-    <article class="case" data-case="esra">
+    <article class="case" data-case="chat-cms">
       <div class="case-hero">
-        <p class="eyebrow">Case study / 01 · Open-source specification · Open-source implementation (prerelease)</p>
-        <h1>ESRA &amp; ESRA Agents</h1>
-        <p class="case-sub">From an improvement specification to portable agent tooling.</p>
-        <div class="case-sources">
-          <a class="external" href="https://rrpauls.github.io/esra-website/" target="_blank" rel="noopener noreferrer">ESRA <span class="nowrap-tail">website&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>
-          <a class="external" href="https://rrpauls.github.io/esra-website/#playground" target="_blank" rel="noopener noreferrer">Interactive <span class="nowrap-tail">Playground&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>
-          <a class="external" href="https://rrpauls.github.io/esra-website/assessment.html" target="_blank" rel="noopener noreferrer">Integration <span class="nowrap-tail">Navigator&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>
-          <a class="external" href="https://github.com/rrpauls/esra" target="_blank" rel="noopener noreferrer">ESRA <span class="nowrap-tail">specification&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>
-          <a class="external" href="https://github.com/rrpauls/esra-agents" target="_blank" rel="noopener noreferrer">ESRA Agents <span class="nowrap-tail">repository&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>
-        </div>
-      </div>
-
-      <div class="story">
-        <div>
-          <p class="eyebrow">01 / Problem</p>
-          <h2>The challenge</h2>
-        </div>
-        <p>Apparent agent improvement can be difficult to distinguish from untested changes, and host-specific tooling makes reuse and verification harder.</p>
-      </div>
-
-      <div class="story" id="implementation">
-        <div>
-          <p class="eyebrow">02 / Solution</p>
-          <h2>Engineering the approach</h2>
-        </div>
-        <p>ESRA 1.2 defines an improvement protocol and data contracts. ESRA Agents provides a portable core and host adapters, with separate tactical, observational, and strategic loops.</p>
-      </div>
-
-      <div class="architecture">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">03 / Architecture</p>
-            <h2>How it fits together</h2>
-          </div>
-          <p>The canonical eight-stage ESRA 1.2 cycle connecting observation, alignment, bounded experimentation, evaluation, and learning.</p>
-        </div>
-        <div class="flow flow-8">
-          <div><span>01</span><strong>Observe</strong></div>
-          <div><span>02</span><strong>Trigger</strong></div>
-          <div><span>03</span><strong>Propose</strong></div>
-          <div><span>04</span><strong>Align</strong></div>
-          <div><span>05</span><strong>Experiment</strong></div>
-          <div><span>06</span><strong>Evaluate</strong></div>
-          <div><span>07</span><strong>Promote</strong></div>
-          <div><span>08</span><strong>Learn</strong></div>
-        </div>
-        <p class="small">Canonical ESRA 1.2 eight-stage cycle: routine tasks may bypass at Trigger, value alignment precedes experimentation, and promotion requires explicit authorization.</p>
-      </div>
-
-      <div class="story">
-        <div>
-          <p class="eyebrow">04 / Evidence</p>
-          <h2>What the work shows</h2>
-        </div>
-        <p>The specification defines requirements; enforcement depends on the implementation and host. Tactical intervention is opt-in and bounded, task-time observation is non-steering, and strategic changes require separate evaluation and promotion gates.</p>
-      </div>
-
-      <div class="story">
-        <div>
-          <p class="eyebrow">05 / Practical value</p>
-          <h2>Why it matters</h2>
-        </div>
-        <p>An explicit approach to observing behavior, evaluating changes, and recording evidence needed to accept or reject them.</p>
-      </div>
-
-      <section class="demo">
-        <p class="eyebrow">Interactive walkthrough · simulation</p>
-        <h2>Explore the three loops</h2>
-        <p>This illustrative model does not execute actions or show live system state. For the full deterministic simulation and host-readiness tool, see the <a class="external" href="https://rrpauls.github.io/esra-website/#playground" target="_blank" rel="noopener noreferrer">ESRA <span class="nowrap-tail">Playground&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a> and <a class="external" href="https://rrpauls.github.io/esra-website/assessment.html" target="_blank" rel="noopener noreferrer">Integration <span class="nowrap-tail">Navigator&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>.</p>
-        <div class="demo-buttons">
-          <button type="button" aria-pressed="false" data-result="Tactical Joker: opt-in, bounded in-flight intervention; the worker retains execution ownership.">Tactical</button>
-          <button type="button" aria-pressed="false" data-result="Task-time observation: default evidence collection without steering the worker.">Observation</button>
-          <button type="button" aria-pressed="false" data-result="Strategic: cross-session change requires separate evaluation and promotion gates.">Strategic</button>
-        </div>
-        <p class="demo-result" aria-live="polite">Select an option to explore.</p>
-      </section>
-
-      <div class="next">
-        <div>
-          <p class="eyebrow">Continue exploring</p>
-          <a href="case-study.html?case=chat-cms">Next: Chat <span class="nowrap-tail">CMS&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a>
-        </div>
-        <a class="button" href="index.html#contact">Discuss a similar <span class="nowrap-tail">project&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a>
-      </div>
-    </article>
-
-    <article class="case" data-case="chat-cms" hidden>
-      <div class="case-hero">
-        <p class="eyebrow">Case study / 02 · Open-source agent skill</p>
+        <p class="eyebrow">Case study / 01 · Open-source agent skill</p>
         <h1>Chat CMS</h1>
         <p class="case-sub">Controlled conversational editing for Git-based websites.</p>
         <a class="external" href="https://github.com/rrpauls/chat-cms" target="_blank" rel="noopener noreferrer">Explore public <span class="nowrap-tail">source&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>
@@ -180,6 +92,18 @@
           <div><span>04</span><strong>Branch + PR</strong></div>
           <div><span>05</span><strong>Checks + deploy + verify</strong></div>
         </div>
+        <div class="comparison-grid" aria-label="Boundary examples">
+          <div class="comparison-card">
+            <p class="eyebrow">Boundary example · Allowed</p>
+            <h3>Allowed content edit</h3>
+            <p>Request → authorized → mapped via site profile to <code>content/en/home.json</code> → branch + PR opened for checks and review.</p>
+          </div>
+          <div class="comparison-card">
+            <p class="eyebrow">Boundary example · Protected</p>
+            <h3>Protected workflow edit</h3>
+            <p>Request → <code>.github/workflows/pages.yml</code> outside writable paths → blocked before branch creation; requires developer PR.</p>
+          </div>
+        </div>
       </div>
 
       <div class="story">
@@ -198,29 +122,18 @@
         <p>Routine content management can happen within an existing Git workflow, without migrating the site to a separate CMS.</p>
       </div>
 
-      <section class="demo">
-        <p class="eyebrow">Interactive walkthrough · simulation</p>
-        <h2>Explore the boundary</h2>
-        <p>This illustrative model does not execute actions or show live system state.</p>
-        <div class="demo-buttons">
-          <button type="button" aria-pressed="false" data-result="Allowed trace (simulated): Request &quot;Update hero tagline (en)&quot; → authorized → site profile maps key to writable path content/en/home.json → branch + PR opened for checks and review.">Allowed content edit</button>
-          <button type="button" aria-pressed="false" data-result="Protected trace (simulated): Request &quot;Edit deploy workflow&quot; → authorized → .github/workflows/pages.yml is outside writable paths → blocked before branch creation; requires developer PR.">Protected workflow edit</button>
-        </div>
-        <p class="demo-result" aria-live="polite">Select an option to explore.</p>
-      </section>
-
       <div class="next">
         <div>
           <p class="eyebrow">Continue exploring</p>
           <a href="case-study.html?case=productshot">Next: ProductShot <span class="nowrap-tail">AI&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a>
         </div>
-        <a class="button" href="index.html#contact">Discuss a similar <span class="nowrap-tail">project&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a>
+        <a class="button" href="index.html#contact"><span class="btn-label">Discuss a similar project</span><span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </article>
 
     <article class="case" data-case="productshot" hidden>
       <div class="case-hero">
-        <p class="eyebrow">Case study / 03 · Deployed application</p>
+        <p class="eyebrow">Case study / 02 · Deployed application</p>
         <h1>ProductShot AI</h1>
         <p class="case-sub">AI-assisted product photography.</p>
         <a class="external" href="https://productshot-ai.fly.dev" target="_blank" rel="noopener noreferrer">Open <span class="nowrap-tail">application&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>
@@ -257,6 +170,18 @@
           <div><span>04</span><strong>Tier pipeline + provider</strong></div>
           <div><span>05</span><strong>Generated image files</strong></div>
         </div>
+        <div class="comparison-grid" aria-label="Execution modes">
+          <div class="comparison-card">
+            <p class="eyebrow">Execution mode · 01</p>
+            <h3>Single pass</h3>
+            <p><code>queued → analyzing → compiling prompt → generating → completed</code></p>
+          </div>
+          <div class="comparison-card">
+            <p class="eyebrow">Execution mode · 02</p>
+            <h3>Isolation + variants</h3>
+            <p><code>queued → analyzing → isolating subject → generating variants → completed</code></p>
+          </div>
+        </div>
         <p class="small">Terminal failure → idempotent refund. Image preservation is a prompt objective, not a guarantee.</p>
       </div>
 
@@ -276,23 +201,12 @@
         <p>A structured application workflow helps users generate product imagery without assembling prompts and managing individual model calls themselves.</p>
       </div>
 
-      <section class="demo">
-        <p class="eyebrow">Interactive walkthrough · simulation</p>
-        <h2>Explore the workflow</h2>
-        <p>This illustrative model does not execute actions or show live system state.</p>
-        <div class="demo-buttons">
-          <button type="button" aria-pressed="false" data-result="Single pass: queued → analyzing → compiling prompt → generating → completed (terminal failure → idempotent refund).">Single pass</button>
-          <button type="button" aria-pressed="false" data-result="Isolation + variants: queued → analyzing → isolating subject → generating variants → completed (terminal failure → idempotent refund).">Isolation + variants</button>
-        </div>
-        <p class="demo-result" aria-live="polite">Select an option to explore.</p>
-      </section>
-
       <div class="next">
         <div>
           <p class="eyebrow">Continue exploring</p>
-          <a href="case-study.html?case=esra">Next: ESRA &amp; ESRA <span class="nowrap-tail">Agents&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a>
+          <a href="https://rrpauls.github.io/esra-website/">Next: ESRA <span class="nowrap-tail">website&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a>
         </div>
-        <a class="button" href="index.html#contact">Discuss a similar <span class="nowrap-tail">project&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a>
+        <a class="button" href="index.html#contact"><span class="btn-label">Discuss a similar project</span><span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </article>
   </main>

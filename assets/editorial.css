@@ -144,8 +144,8 @@ p { max-width: 65ch; }
 .button {
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  justify-content: center;
+  gap: 10px;
   background: var(--ink);
   color: #fff;
   padding: 15px 20px;
@@ -154,6 +154,7 @@ p { max-width: 65ch; }
   font-weight: 600;
   min-height: 44px;
 }
+.button .arrow { flex-shrink: 0; }
 .button:hover { background: var(--accent); text-decoration: none; }
 .text-link, .project-primary { font-weight: 700; color: var(--accent); }
 
@@ -363,20 +364,21 @@ textarea { resize: vertical; }
 .flow span { display: block; color: var(--accent); font: 500 11px var(--mono); margin-bottom: 18px; }
 .flow strong { font-size: 14px; display: block; }
 .architecture .small { margin-top: 18px; }
-
-.demo { padding: 44px; background: #e6ebe3; margin: 28px 0; }
-.demo h2 { font-size: 2rem; margin: 10px 0; }
-.demo > p { color: var(--muted); }
-.demo-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0; }
-.demo button {
-  background: transparent;
-  border: 1px solid var(--accent);
-  padding: 10px 14px;
-  color: var(--accent);
-  min-height: 44px;
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
 }
-.demo button[aria-pressed="true"] { background: var(--accent); color: #fff; }
-.demo-result { min-height: 55px; border-left: 3px solid var(--accent); padding-left: 15px; }
+.comparison-card {
+  background: #f6f7f1;
+  border: 1px solid #aeb9ad;
+  padding: 18px 20px;
+}
+.comparison-card .eyebrow { margin-bottom: 6px; }
+.comparison-card h3 { font-size: 16px; margin-bottom: 8px; }
+.comparison-card p { font-size: 14px; color: var(--muted); margin: 0; }
+.comparison-card code { font: 500 12px/1.5 var(--mono); color: var(--ink); }
 
 .next { display: flex; justify-content: space-between; align-items: end; padding: 62px 0; gap: 20px; }
 .next div a { display: block; font: 700 24px/1.3 var(--serif); margin-top: 10px; }
@@ -401,7 +403,8 @@ textarea { resize: vertical; }
   .project { min-height: 0; padding-right: 0; }
   .contact-grid { gap: 42px; }
   .story { grid-template-columns: 1fr; gap: 18px; }
-  .architecture, .demo { padding: 26px; }
+  .architecture { padding: 26px; }
+  .comparison-grid { grid-template-columns: 1fr; }
   .next { align-items: start; flex-direction: column; }
   .case-hero { padding: 56px 0; }
   .case-nav { gap: 14px; }
