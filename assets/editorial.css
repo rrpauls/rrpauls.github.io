@@ -4,3 +4,8 @@
 .case-sources{display:flex;flex-wrap:wrap;gap:24px}
 
 .contact .email-help{font-size:15px;line-height:1.55;color:var(--ink)}
+.language-switch{display:inline-flex;flex:0 0 auto;border:1px solid currentColor;padding:2px;gap:1px}
+.language-switch button{border:0;background:transparent;color:inherit;padding:6px 7px;font:600 11px/1.2 'IBM Plex Mono',monospace;cursor:pointer}
+.language-switch button[aria-pressed="true"]{background:#24221e;color:#fff}
+.language-switch button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:700px){.header{flex-wrap:wrap;gap:12px}.language-switch{margin-left:auto}}
