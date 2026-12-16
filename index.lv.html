@@ -6,6 +6,7 @@
   <title>MI sistēmas reāliem uzdevumiem — Roberts Pauls</title>
   <meta name="description" content="Neatkarīgs programmatūras inženieris un MI sistēmu arhitekts Latvijā. MI aģenti, dokumentu apstrāde, darbplūsmu automatizācija un pilna cikla MI produkti.">
   <meta name="theme-color" content="#f8f5ed">
+  <script>(function(){try{var m=localStorage.getItem('rrpauls-theme')||'auto';if(m!=='light'&&m!=='dark')m='auto';document.documentElement.dataset.themeMode=m;if(m==='light'||m==='dark'){document.documentElement.dataset.theme=m;}else{delete document.documentElement.dataset.theme;}}catch(e){}})();</script>
   <link rel="canonical" href="https://rrpauls.github.io/index.lv.html">
   <link rel="alternate" hreflang="en" href="https://rrpauls.github.io/">
   <link rel="alternate" hreflang="ru" href="https://rrpauls.github.io/index.ru.html">
@@ -58,11 +59,18 @@
         <a href="#services">Pakalpojumi</a>
         <a class="nav-contact" href="#contact"><span class="nowrap-tail">Sazināties&nbsp;<span class="arrow" aria-hidden="true">↓</span></span></a>
       </nav>
-      <nav class="language-switcher" aria-label="Valoda">
-        <a href="index.html" hreflang="en" lang="en">EN</a>
-        <a href="index.ru.html" hreflang="ru" lang="ru">RU</a>
-        <a href="index.lv.html" hreflang="lv" lang="lv" aria-current="page">LV</a>
-      </nav>
+      <div class="nav-controls">
+        <div class="theme-switcher" role="group" aria-label="Tēma">
+          <button type="button" data-theme-choice="auto" aria-pressed="true" aria-label="Automātiskā tēma" title="Automātiskā tēma"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11Z" fill="currentColor" stroke="none"/></svg></button>
+          <button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Gaišā tēma" title="Gaišā tēma"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg></button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Tumšā tēma" title="Tumšā tēma"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"/></svg></button>
+        </div>
+        <nav class="language-switcher" aria-label="Valoda">
+          <a href="index.html" hreflang="en" lang="en">EN</a>
+          <a href="index.ru.html" hreflang="ru" lang="ru">RU</a>
+          <a href="index.lv.html" hreflang="lv" lang="lv" aria-current="page">LV</a>
+        </nav>
+      </div>
     </div>
   </header>
 

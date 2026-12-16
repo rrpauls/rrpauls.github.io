@@ -5,6 +5,55 @@
     ? document.documentElement.lang
     : 'en';
 
+  // 0. Theme switcher (auto / light / dark), persisted in localStorage.
+  const themeKey = 'rrpauls-theme';
+  const themeMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  const themeBtns = document.querySelectorAll('.theme-switcher [data-theme-choice]');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function applyTheme(mode, persist) {
+    const validMode = mode === 'light' || mode === 'dark' ? mode : 'auto';
+    document.documentElement.dataset.themeMode = validMode;
+    if (validMode === 'light' || validMode === 'dark') {
+      document.documentElement.dataset.theme = validMode;
+    } else {
+      delete document.documentElement.dataset.theme;
+    }
+    const isDark = validMode === 'dark' || (validMode === 'auto' && Boolean(themeMedia && themeMedia.matches));
+    if (themeMeta) themeMeta.setAttribute('content', isDark ? '#141714' : '#f8f5ed');
+    themeBtns.forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.themeChoice === validMode));
+    });
+    if (persist) {
+      try { localStorage.setItem(themeKey, validMode); } catch {}
+    }
+  }
+
+  let initialTheme = document.documentElement.dataset.themeMode || 'auto';
+  try {
+    const storedTheme = localStorage.getItem(themeKey);
+    if (storedTheme === 'auto' || storedTheme === 'light' || storedTheme === 'dark') {
+      initialTheme = storedTheme;
+    }
+  } catch {}
+  applyTheme(initialTheme, false);
+
+  themeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      applyTheme(btn.dataset.themeChoice, true);
+    });
+  });
+
+  if (themeMedia) {
+    const onSystemChange = () => {
+      if ((document.documentElement.dataset.themeMode || 'auto') === 'auto') {
+        applyTheme('auto', false);
+      }
+    };
+    if (themeMedia.addEventListener) themeMedia.addEventListener('change', onSystemChange);
+    else if (themeMedia.addListener) themeMedia.addListener(onSystemChange);
+  }
+
   // 1. Redirect legacy ESRA case links and preserve ?case=... across language-switcher links.
   const cases = document.querySelectorAll('[data-case]');
   if (cases.length) {
