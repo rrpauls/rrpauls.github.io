@@ -531,6 +531,11 @@ textarea { resize: vertical; }
   .flow > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
+@media (max-width: 480px) {
+  .main-nav { gap: 4px 10px; font-size: 12.5px; }
+  .main-nav a { padding: 8px 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
