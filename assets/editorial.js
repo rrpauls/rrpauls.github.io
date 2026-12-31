@@ -54,56 +54,27 @@
     else if (themeMedia.addListener) themeMedia.addListener(onSystemChange);
   }
 
-  // 1. Redirect legacy ESRA case links and preserve ?case=... across language-switcher links.
-  const cases = document.querySelectorAll('[data-case]');
-  if (cases.length) {
+  // Redirect legacy query links from the Chat CMS pages.
+  if (document.querySelector('[data-case="chat-cms"]')) {
     const params = new URLSearchParams(location.search);
-    const q = params.get('case');
-    if (q === 'esra' || q === 'esra-agents') {
+    const legacyCase = params.get('case');
+    if (legacyCase === 'productshot') {
+      const link = document.querySelector('[data-nav="productshot"]');
+      const target = new URL(link.href);
+      params.delete('case');
+      target.search = params.toString();
+      target.hash = location.hash;
+      location.replace(target.href);
+      return;
+    }
+    if (legacyCase === 'esra' || legacyCase === 'esra-agents') {
       const esraTargets = {
         en: 'https://rrpauls.github.io/esra-website/',
         ru: 'https://rrpauls.github.io/esra-website/index.ru.html',
         lv: 'https://rrpauls.github.io/esra-website/index.lv.html'
       };
-      location.replace(esraTargets[lang] || esraTargets.en);
+      location.replace(esraTargets[lang]);
       return;
-    }
-
-    const valid = ['chat-cms', 'productshot'];
-    const id = valid.includes(q) ? q : 'chat-cms';
-
-    cases.forEach(el => {
-      el.hidden = el.dataset.case !== id;
-    });
-
-    const activeNav = document.querySelector(`[data-nav="${id}"]`);
-    if (activeNav) activeNav.setAttribute('aria-current', 'page');
-
-    const titles = {
-      en: {
-        'chat-cms': 'Chat CMS — Case study — Roberts Pauls',
-        productshot: 'ProductShot AI — Case study — Roberts Pauls'
-      },
-      ru: {
-        'chat-cms': 'Chat CMS — Кейс — Roberts Pauls',
-        productshot: 'ProductShot AI — Кейс — Roberts Pauls'
-      },
-      lv: {
-        'chat-cms': 'Chat CMS — Projekta apraksts — Roberts Pauls',
-        productshot: 'ProductShot AI — Projekta apraksts — Roberts Pauls'
-      }
-    };
-    if (titles[lang] && titles[lang][id]) {
-      document.title = titles[lang][id];
-    }
-
-    if (params.get('case')) {
-      document.querySelectorAll('.language-switcher a').forEach(link => {
-        const target = new URL(link.getAttribute('href'), location.href);
-        target.searchParams.set('case', id);
-        if (location.hash) target.hash = location.hash;
-        link.setAttribute('href', target.pathname.split('/').pop() + target.search + target.hash);
-      });
     }
   }
 

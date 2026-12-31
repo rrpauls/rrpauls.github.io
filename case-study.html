@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chat CMS — Case study — Roberts Pauls</title>
-  <meta name="description" content="Engineering case studies: Chat CMS and ProductShot AI.">
+  <meta name="description" content="Chat CMS enables controlled conversational editing for Git-based websites.">
   <meta name="theme-color" content="#f8f5ed">
   <script>(function(){try{var m=localStorage.getItem('rrpauls-theme')||'auto';if(m!=='light'&&m!=='dark')m='auto';document.documentElement.dataset.themeMode=m;if(m==='light'||m==='dark'){document.documentElement.dataset.theme=m;}else{delete document.documentElement.dataset.theme;}}catch(e){}})();</script>
   <link rel="canonical" href="https://rrpauls.github.io/case-study.html">
@@ -14,17 +14,17 @@
   <link rel="alternate" hreflang="x-default" href="https://rrpauls.github.io/case-study.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rrpauls.github.io/case-study.html">
-  <meta property="og:title" content="Engineering case studies — Roberts Pauls">
-  <meta property="og:description" content="Engineering case studies: Chat CMS and ProductShot AI.">
+  <meta property="og:title" content="Chat CMS — Case study — Roberts Pauls">
+  <meta property="og:description" content="Chat CMS enables controlled conversational editing for Git-based websites.">
   <meta property="og:image" content="https://rrpauls.github.io/assets/og-v11.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Engineering case studies — Roberts Pauls">
-  <meta name="twitter:description" content="Engineering case studies: Chat CMS and ProductShot AI.">
+  <meta name="twitter:title" content="Chat CMS — Case study — Roberts Pauls">
+  <meta name="twitter:description" content="Chat CMS enables controlled conversational editing for Git-based websites.">
   <meta name="twitter:image" content="https://rrpauls.github.io/assets/og-v11.png">
   <link rel="icon" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400..700&amp;family=Source+Serif+4:opsz,wght@8..60,400..700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/editorial.css">
 </head>
 <body>
@@ -56,8 +56,8 @@
   <main id="main" class="wrap">
     <div class="case-nav" aria-label="Case studies">
       <span>Case studies</span>
-      <a href="?case=chat-cms" data-nav="chat-cms">Chat CMS</a>
-      <a href="?case=productshot" data-nav="productshot">ProductShot AI</a>
+      <a href="case-study.html" data-nav="chat-cms" aria-current="page">Chat CMS</a>
+      <a href="productshot.html" data-nav="productshot">ProductShot AI</a>
       <a href="https://rrpauls.github.io/esra-website/">ESRA website&nbsp;<span class="arrow" aria-hidden="true">→</span></a>
     </div>
 
@@ -133,86 +133,7 @@
       <div class="next">
         <div>
           <p class="eyebrow">Continue exploring</p>
-          <a href="case-study.html?case=productshot">Next: ProductShot <span class="nowrap-tail">AI&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a>
-        </div>
-        <a class="button" href="index.html#contact"><span class="btn-label">Discuss a similar project</span><span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-    </article>
-
-    <article class="case" data-case="productshot" hidden>
-      <div class="case-hero">
-        <p class="eyebrow">Case study / 02 · Deployed application</p>
-        <h1>ProductShot AI</h1>
-        <p class="case-sub">AI-assisted product photography.</p>
-        <a class="external" href="https://productshot-ai.fly.dev" target="_blank" rel="noopener noreferrer">Open <span class="nowrap-tail">application&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>
-      </div>
-
-      <div class="story">
-        <div>
-          <p class="eyebrow">01 / Problem</p>
-          <h2>The challenge</h2>
-        </div>
-        <p>Online sellers need consistent images for catalog and advertising use, but manual prompting and repeated editing are difficult to standardize.</p>
-      </div>
-
-      <div class="story">
-        <div>
-          <p class="eyebrow">02 / Solution</p>
-          <h2>Engineering the approach</h2>
-        </div>
-        <p>The application brings together web and Telegram interfaces, deterministic prompt compilation, persistent processing jobs, image providers, and coin accounting.</p>
-      </div>
-
-      <div class="architecture">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">03 / Architecture</p>
-            <h2>How it fits together</h2>
-          </div>
-          <p>A simplified view of the system, designed to explain its boundaries.</p>
-        </div>
-        <div class="flow">
-          <div><span>01</span><strong>Web / Telegram</strong></div>
-          <div><span>02</span><strong>Create job + coin hold</strong></div>
-          <div><span>03</span><strong>Persistent worker</strong></div>
-          <div><span>04</span><strong>Tier pipeline + provider</strong></div>
-          <div><span>05</span><strong>Generated image files</strong></div>
-        </div>
-        <div class="comparison-grid" aria-label="Execution modes">
-          <div class="comparison-card">
-            <p class="eyebrow">Execution mode · 01</p>
-            <h3>Single pass</h3>
-            <p><code>queued → analyzing → compiling prompt → generating → completed</code></p>
-          </div>
-          <div class="comparison-card">
-            <p class="eyebrow">Execution mode · 02</p>
-            <h3>Isolation + variants</h3>
-            <p><code>queued → analyzing → isolating subject → generating variants → completed</code></p>
-          </div>
-        </div>
-        <p class="small">Terminal failure → idempotent refund. Image preservation is a prompt objective, not a guarantee.</p>
-      </div>
-
-      <div class="story">
-        <div>
-          <p class="eyebrow">04 / Evidence</p>
-          <h2>What the work shows</h2>
-        </div>
-        <p>The implementation includes single-pass and isolation-then-variants workflows. Job creation and the coin hold are atomic; terminal failures trigger an idempotent refund.</p>
-      </div>
-
-      <div class="story">
-        <div>
-          <p class="eyebrow">05 / Practical value</p>
-          <h2>Why it matters</h2>
-        </div>
-        <p>A structured application workflow helps users generate product imagery without assembling prompts and managing individual model calls themselves.</p>
-      </div>
-
-      <div class="next">
-        <div>
-          <p class="eyebrow">Continue exploring</p>
-          <a href="https://rrpauls.github.io/esra-website/">Next: ESRA <span class="nowrap-tail">website&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a>
+          <a href="productshot.html">Next: ProductShot <span class="nowrap-tail">AI&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a>
         </div>
         <a class="button" href="index.html#contact"><span class="btn-label">Discuss a similar project</span><span class="arrow" aria-hidden="true">→</span></a>
       </div>
